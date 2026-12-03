@@ -394,6 +394,9 @@
 .inner-kicker { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.2rem; font-size: .74rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 720; }
 .inner-kicker::before { content: ""; width: 26px; height: 2px; background: currentColor; }
 .inner-hero h1 { font-size: clamp(2.9rem, 7.6vw, 6.8rem); text-transform: uppercase; font-variation-settings: "wdth" 80; }
+/* Fit the long italic Productions title inside its own masked column. */
+.page-productions .inner-hero-copy { container-type: inline-size; }
+.page-productions .inner-hero h1 .solo { font-size: .84em; font-size: min(1em, 13.5cqi); }
 .inner-hero-lead { margin: 1.4rem 0 1.8rem; max-width: 30em; font-size: clamp(1.02rem, 1.45vw, 1.25rem); line-height: 1.55; opacity: .92; }
 .inner-hero-visual { position: relative; z-index: 2; }
 .inner-hero-visual .frame { aspect-ratio: 4 / 3; }
