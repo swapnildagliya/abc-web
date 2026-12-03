@@ -184,8 +184,8 @@ const body = `
 
     <section class="scene-pad t-bone" id="company" data-scene data-cue="the company">
       <figure class="frame fx" style="aspect-ratio: 3/2; max-width: 760px; margin-bottom:1.8rem">
-        <img src="../assets/img/abc/anarkali-ensemble-gala2023-jan-vens.jpg" alt="ABC company dancers in white and dark anarkalis moving in a line under red and blue stage light" loading="lazy" decoding="async" width="1200" height="799">
-        <figcaption><span>ABC company · GIDF Gala 2023 · PC Jan Vens</span></figcaption>
+        <img src="../assets/img/sangam/sangam-company.jpg" alt="The ABC ensemble in white costumes moving together under blue stage light" loading="lazy" decoding="async" width="960" height="640">
+        <figcaption><span>ABC company · Sangam 2026 · Photo: Stijn Dejonckheere</span></figcaption>
       </figure>
       <div class="intro">
         <h2 class="fx">Danced by<br><em class="solo">the company.</em></h2>

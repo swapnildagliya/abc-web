@@ -164,9 +164,13 @@ const body = `
         <h2 class="fx">The road<br><em class="solo">behind us.</em></h2>
         <div class="intro-copy fx"><p>Every past date listed on this page: ABC performances alongside Shoonya Dance Centre classes, Swapnil’s workshops and GIDF editions, across Belgium and Europe. Only current and future dates appear above—everything else lives here.</p></div>
       </div>
-      <figure class="frame fx" style="aspect-ratio: 21/9; margin-bottom: 1.4rem">
-        <img src="../assets/img/abc/garba-duo-gala2023-backaert.jpg" alt="Two ABC dancers mid-spin in the dark — skirts catching the light" loading="lazy" decoding="async" width="2400" height="1613" style="object-position: center 30%">
-        <figcaption><span>ABC · GIDF Gala 2023</span><span>PC Michael Backaert</span></figcaption>
+      <figure class="fx" style="margin:0 0 1.4rem">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:clamp(.65rem,1.3vw,1.1rem)">
+          <div class="frame" style="aspect-ratio:3/2"><img src="../assets/img/sangam/sangam-ensemble.jpg" alt="ABC dancers in red and turquoise costumes dancing in formation" loading="lazy" decoding="async" width="960" height="640"></div>
+          <div class="frame" style="aspect-ratio:3/2"><img src="../assets/img/sangam/sangam-river.jpg" alt="A dancer lifting billowing blue fabric in the river scene" loading="lazy" decoding="async" width="960" height="640"></div>
+          <div class="frame" style="aspect-ratio:3/2"><img src="../assets/img/sangam/sangam-company.jpg" alt="The ABC ensemble in white costumes moving together under blue stage light" loading="lazy" decoding="async" width="960" height="640"></div>
+        </div>
+        <figcaption style="margin-top:.65rem; opacity:.75">Sangam · November 2026 · Photos: Stijn Dejonckheere</figcaption>
       </figure>
       <details class="past-shell fx" id="past-events">
         <summary>
