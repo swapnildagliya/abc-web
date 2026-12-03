@@ -47,10 +47,9 @@
 .page-home .abc-opening-copy { z-index:2; }
 .ensemble-photo { overflow:hidden; aspect-ratio:16/10; }
 .company-ensemble .ensemble-photo img { width:100%; height:100%; margin:0; transform:scale(1.05); }
-.opening-stills, .opening-stills img { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.opening-stills img { object-fit:cover; opacity:0; transition:opacity .28s ease; }
-.opening-stills img.is-visible { opacity:1; }
-@media (prefers-reduced-motion: reduce) { .opening-stills img { transition:none; } }
+.opening-trailer { position:absolute; inset:0; overflow:hidden; opacity:0; pointer-events:none; container-type:size; }
+.opening-trailer.is-playing { opacity:1; }
+.opening-trailer iframe { position:absolute; top:50%; left:50%; width:max(100cqw,177.78cqh); height:max(100cqh,56.25cqw); transform:translate(-50%,-50%); border:0; }
 </style>
 </head>
 <body class="page-home">
@@ -87,11 +86,7 @@
     <source src="assets/media/hero-loop.mp4" media="(max-width: 720px)" type="video/mp4">
     <source src="assets/media/hero-loop-1080p.mp4" type="video/mp4">
   </video>
-  <div class="opening-stills" aria-hidden="true">
-    <img src="assets/img/sangam/sangam-river.jpg" alt="" data-start="3" data-end="5.8">
-    <img src="assets/img/sangam/sangam-company.jpg" alt="" data-start="12" data-end="14.8">
-    <img src="assets/img/sangam/sangam-ensemble.jpg" alt="" data-start="24" data-end="26.8">
-  </div>
+  <div class="opening-trailer" aria-hidden="true"><div id="sangam-hero-player"></div></div>
   <button type="button" class="opening-toggle" aria-label="Play opening film" hidden></button>
 </section>
 <section class="company-section t-bone" aria-labelledby="recent"><h2 id="recent">Recently <em>on stage.</em></h2>
@@ -108,15 +103,67 @@
 <section class="abc-close t-blue"><h2>Bring ABC to your stage.</h2><a class="button button-yellow" href="contact/#book">Book a performance</a></section></main>
 <script>
   const openingFilm = document.querySelector(".abc-opening-film");
-  const sangamShots = document.querySelectorAll(".opening-stills img");
-  function syncSangamShots() {
+  const trailerLayer = document.querySelector(".opening-trailer");
+  const trailerCues = [
+    { from: 4, until: 10, trailerStart: 14 },
+    { from: 21, until: 27, trailerStart: 32 }
+  ];
+  let trailer;
+  let ready = false;
+  let activeCue;
+  function syncTrailer() {
+    if (!ready) return;
     const time = openingFilm.currentTime;
-    for (const shot of sangamShots) {
-      shot.classList.toggle("is-visible", time >= Number(shot.dataset.start) && time < Number(shot.dataset.end));
+    const cue = trailerCues.find(part => time >= part.from && time < part.until);
+    if (cue !== activeCue) {
+      trailerLayer.classList.remove("is-playing");
+      activeCue = cue;
+      if (cue) trailer.seekTo(cue.trailerStart + time - cue.from, true);
+    }
+    if (!cue || openingFilm.paused) {
+      if (!cue) trailerLayer.classList.remove("is-playing");
+      trailer.pauseVideo();
+    } else {
+      trailer.playVideo();
     }
   }
-  openingFilm.addEventListener("timeupdate", syncSangamShots);
-  openingFilm.addEventListener("seeked", syncSangamShots);
+  window.onYouTubeIframeAPIReady = () => {
+    trailer = new YT.Player("sangam-hero-player", {
+      host: "https://www.youtube-nocookie.com",
+      videoId: "FagAiXBgyds",
+      playerVars: { controls: 0, playsinline: 1, disablekb: 1, rel: 0, origin: location.origin },
+      events: {
+        onReady(event) {
+          event.target.mute();
+          event.target.getIframe().tabIndex = -1;
+          ready = true;
+          syncTrailer();
+        },
+        onStateChange(event) {
+          if (event.data === YT.PlayerState.PLAYING && activeCue && !openingFilm.paused) {
+            trailerLayer.classList.add("is-playing");
+          } else if (event.data !== YT.PlayerState.PAUSED || !openingFilm.paused) {
+            trailerLayer.classList.remove("is-playing");
+          }
+        },
+        onError() { ready = false; trailerLayer.classList.remove("is-playing"); }
+      }
+    });
+  };
+  openingFilm.addEventListener("play", () => {
+    if (!document.getElementById("sangam-player-api")) {
+      const api = document.createElement("script");
+      api.id = "sangam-player-api";
+      api.src = "https://www.youtube.com/iframe_api";
+      document.head.append(api);
+    }
+    syncTrailer();
+  });
+  openingFilm.addEventListener("pause", syncTrailer);
+  openingFilm.addEventListener("timeupdate", () => {
+    const time = openingFilm.currentTime;
+    if (activeCue !== trailerCues.find(cue => time >= cue.from && time < cue.until)) syncTrailer();
+  });
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = document.querySelector(".opening-toggle");
   toggle.hidden = false;
