@@ -40,6 +40,13 @@
 .company-section p { max-width:52ch; margin-bottom:1rem; }
 .company-ensemble { align-items:center; }
 @media(max-width:720px){.company-pair{grid-template-columns:1fr}.page-home .abc-opening{min-height:84svh;padding-bottom:5rem}.abc-opening::after{background:linear-gradient(0deg,rgba(8,10,16,.94),rgba(8,10,16,.12))}}
+.page-home .abc-opening::after { bottom:0; }
+.opening-toggle { position:absolute; inset:0; z-index:1; border:0; padding:0; background:transparent; color:white; cursor:pointer; }
+.opening-toggle:focus-visible { outline:3px solid currentColor; outline-offset:-5px; }
+.opening-toggle:focus-visible::after { content:attr(aria-label); position:absolute; bottom:1rem; right:1rem; background:#10121a; padding:.5rem .75rem; }
+.page-home .abc-opening-copy { z-index:2; }
+.ensemble-photo { overflow:hidden; aspect-ratio:16/10; }
+.company-ensemble .ensemble-photo img { width:100%; height:100%; margin:0; transform:scale(1.05); }
 </style>
 </head>
 <body class="page-home">
@@ -72,10 +79,11 @@
     <p class="abc-signature">Indian dance with roots, context and joy.</p>
     <div class="button-row"><a class="button button-yellow" href="contact/#book">Book a performance</a><a class="button button-outline" href="whats-on/">What’s on</a></div>
   </div>
-  <video class="abc-opening-film" controls muted loop playsinline preload="metadata" poster="assets/img/gidf/finale-hero.jpg" aria-label="Watch ABC on stage">
+  <video class="abc-opening-film" aria-hidden="true" disablepictureinpicture muted loop playsinline preload="metadata" poster="assets/img/gidf/finale-hero.jpg" >
     <source src="assets/media/hero-loop.mp4" media="(max-width: 720px)" type="video/mp4">
     <source src="assets/media/hero-loop-1080p.mp4" type="video/mp4">
   </video>
+  <button type="button" class="opening-toggle" aria-label="Play opening film" hidden></button>
 </section>
 <section class="company-section t-bone" aria-labelledby="recent"><h2 id="recent">Recently <em>on stage.</em></h2>
 <div class="company-pair">
@@ -87,12 +95,18 @@
 <article><video controls playsinline preload="none" poster="assets/media/booking/desi-girl.jpg" aria-label="ABC performance highlights"><source src="assets/media/booking/highlights.mp4" type="video/mp4"></video><h3>Performances for events</h3><p>See how Bollywood, Garba and Ghoomar work in a live set. We shape the programme around your audience and occasion.</p><a class="button button-outline" href="book/">Explore performance formats</a></article>
 <article><img src="assets/img/sangam/hero-desktop.jpg" alt="The painted river from Sangam" loading="lazy"><h3>Full-length productions</h3><p>In Sangam, a village waits for water. The Four Loves follows devotion, family, romance and connection through dance.</p><a class="button button-outline" href="productions/">Explore both productions</a></article>
 </div></section>
-<section class="company-section company-pair company-ensemble t-yellow" aria-labelledby="ensemble"><img src="assets/img/abc/garba-company-gala2023-backaert.jpg" alt="The company performing Garba together" loading="lazy"><div><p class="label">Ghent · Founded in 2017</p><h2 id="ensemble">Meet the <em>company.</em></h2><p>Thirteen dancers rehearse together each week in Ghent. Under artistic director Swapnil Dagliya, the ensemble brings Bollywood, Indian folk and semi-classical dance to stages across Belgium and Europe.</p><a class="button button-dark" href="about/#ensemble">Meet the dancers</a></div></section>
+<section class="company-section company-pair company-ensemble t-yellow" aria-labelledby="ensemble"><div class="ensemble-photo"><img src="assets/img/abc/garba-company-gala2023-backaert.jpg" alt="The company performing Garba together" loading="lazy"></div><div><p class="label">Ghent · Founded in 2017</p><h2 id="ensemble">Meet the <em>company.</em></h2><p>Thirteen dancers rehearse together each week in Ghent. Under artistic director Swapnil Dagliya, the ensemble brings Bollywood, Indian folk and semi-classical dance to stages across Belgium and Europe.</p><a class="button button-dark" href="about/#ensemble">Meet the dancers</a></div></section>
 <section class="abc-close t-blue"><h2>Bring ABC to your stage.</h2><a class="button button-yellow" href="contact/#book">Book a performance</a></section></main>
 <script>
   const openingFilm = document.querySelector(".abc-opening-film");
   const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-  if (!motionPreference.matches && matchMedia("(min-width: 721px)").matches) {
+  const toggle = document.querySelector(".opening-toggle");
+  toggle.hidden = false;
+  function playFilm() { openingFilm.play().catch(() => {}); }
+  toggle.addEventListener("click", () => openingFilm.paused ? playFilm() : openingFilm.pause());
+  openingFilm.addEventListener("play", () => toggle.setAttribute("aria-label", "Pause opening film"));
+  openingFilm.addEventListener("pause", () => toggle.setAttribute("aria-label", "Play opening film"));
+  if (!motionPreference.matches) {
     openingFilm.play().catch(() => {});
   }
   motionPreference.addEventListener("change", () => {
