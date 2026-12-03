@@ -49,7 +49,7 @@ const def = {
   desc: "ABC is a Ghent-based Indian dance company creating performances and productions for stages, festivals and events across Belgium and Europe.",
   canonical: `${SITE}/`,
   themeColor: "#10121A",
-  ogImage: `${SITE}/assets/img/gidf/finale-hero.jpg`,
+  ogImage: `${SITE}/assets/img/social/abc-home-h1.jpg`,
   bodyClass: "page-home",
   firstCue: "overture",
   cinematic: true,

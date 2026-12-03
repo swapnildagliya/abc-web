@@ -20,7 +20,7 @@ const def = {
   desc: "Upcoming ABC performances, Indian dance workshops, classes and productions in Ghent, Belgium and across Europe.",
   canonical: `${SITE}/whats-on/`,
   themeColor: "#10121A",
-  ogImage: `${SITE}/${(upcoming.find(e => e.image) || past.find(e => e.image)).image.src}`,
+  ogImage: `${SITE}/assets/img/social/abc-whats-on-w2.jpg`,
   bodyClass: "page-agenda",
   cinematic: true,
   firstCue: "tonight",
