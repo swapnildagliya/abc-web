@@ -66,9 +66,9 @@ const body = `
         <p class="label fx" style="color:var(--yellow)">The next edition</p>
         <h2 class="fx h-act">Edition <em class="solo">Five.</em></h2>
         <p class="edition-date fx">7—9 May 2027</p>
-        <p class="lead fx">Until we dance again. Faculty, the day-by-day programme and tickets will be announced as Edition Five takes shape.</p>
+        <p class="lead fx">Full Festival Passes are on sale, with 10 workshops and Opening Night included. The €180 launch price is sold out.</p>
         <p class="fx">Curated by Swapnil Dagliya · Organised by ABC a bollywood company · Hosted at Shoonya Dance Centre, Ghent.</p>
-        <p class="fx"><a class="button button-yellow" href="https://www.instagram.com/gentindiadansfestival" target="_blank" rel="noopener">Follow GIDF for first news <span>↗</span></a></p>
+        <p class="fx"><a class="button button-yellow" href="https://gidf.abcdans.com/#pass">Book the Full Festival Pass <span>↗</span></a></p>
       </div>
     </section>
 
@@ -251,10 +251,10 @@ const body = `
       <div>
         <p class="label fx" style="color:var(--yellow)">Edition Five</p>
         <h2 class="fx">7–9 May 2027.<br><em class="solo">Ghent.</em></h2>
-        <p class="fx">Faculty, programme and tickets are announced on the GIDF Instagram first.</p>
+        <p class="fx">See what’s included and book your Full Festival Pass on the festival website.</p>
       </div>
       <div class="button-row fx">
-        <a class="button button-yellow" href="https://www.instagram.com/gentindiadansfestival" target="_blank" rel="noopener">Follow GIDF <span>↗</span></a>
+        <a class="button button-yellow" href="https://gidf.abcdans.com/#pass">Book the Full Festival Pass <span>↗</span></a>
         <a class="button button-outline" href="https://gidf.abcdans.com/" target="_blank" rel="noopener">Festival site <span>↗</span></a>
         <a class="button button-outline" href="https://www.shoonyadance.com/contact" target="_blank" rel="noopener">Contact the festival <span>↗</span></a>
       </div>
