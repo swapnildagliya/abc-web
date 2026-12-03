@@ -35,10 +35,10 @@ const stubs = routes.filter(r => readFileSync(join(ROOT, r, "index.html"), "utf8
 // 21 route dirs since 2026-09-28: links/ is ABC's Instagram link-in-bio (kept
 // out of sitemap.xml like thank-you/: a hub, not a destination).
 // 22 route dirs since 2026-11-10: productions/ is ABC's own stage work (was a redirect to /book/).
-check("23 full pages (22 route dirs + homepage)", fullPages.length === 22, `got ${fullPages.length}: ${fullPages.join(", ")}`);
+check("22 full pages (21 route dirs + homepage)", fullPages.length === 21, `got ${fullPages.length}: ${fullPages.join(", ")}`);
 check("thank-you page is noindex", readFileSync(join(ROOT, "contact/thank-you/index.html"), "utf8").includes('name="robots" content="noindex'));
 check("thank-you page stays out of the sitemap", !readFileSync(join(ROOT, "sitemap.xml"), "utf8").includes("thank-you"));
-check("82 redirect stubs", stubs.length === 82, `got ${stubs.length}`);
+check("83 redirect stubs", stubs.length === 83, `got ${stubs.length}`);
 check("homepage exists", existsSync(join(ROOT, "index.html")));
 check("404.html exists", existsSync(join(ROOT, "404.html")));
 check("404 uses root-absolute assets", readFileSync(join(ROOT, "404.html"), "utf8").includes('href="/assets/'));
@@ -55,13 +55,13 @@ const previewBuild = readFileSync(join(ROOT, "index.html"), "utf8").includes('na
 check("robots.txt matches the build mode",
   previewBuild ? robots.includes("Disallow: /") : robots.includes("sitemap.xml"));
 check("every page is noindex in a preview build, or none is",
-  ["index.html","festival/index.html","contact/index.html","about/index.html"]
+  ["index.html","contact/index.html","about/index.html"]
     .every(f => readFileSync(join(ROOT, f), "utf8").includes('content="noindex') === previewBuild));
 // 20 since 2026-09-08: /sangam/ and /privacy/ were added after the sitemap was
 // last written by hand, and a page missing from the sitemap on launch day is a
 // page Google has no reason to look for.
 const sitemapUrls = (readFileSync(join(ROOT, "sitemap.xml"), "utf8").match(/<loc>/g) || []).length;
-check("sitemap has 21 URLs", sitemapUrls === 21, String(sitemapUrls));
+check("sitemap has 20 URLs", sitemapUrls === 20, String(sitemapUrls));
 for (const route of ["sangam", "privacy"]) {
   check(`sitemap lists /${route}/`, readFileSync(join(ROOT, "sitemap.xml"), "utf8").includes(`/${route}/`));
 }
@@ -136,7 +136,7 @@ const firstHomeEvent = firstHomeLink?.[1] || (firstHomeLink?.[2] && "sangam-2026
 check("homepage promotes a current ABC date", firstHomeEvent === expectedSpotlight?.id ||
   (!sets.upcoming.some(event => event.kind === "performance") &&
     !!sets.upcoming.find(event => event.id === "gent-india-dans-festival-2027") &&
-    /href="festival\/"/.test(homeAgenda)), firstHomeEvent);
+    homeAgenda.includes('href="https://gidf.abcdans.com/"')), firstHomeEvent);
 if (sets.upcoming.some(event => event.id === "sangam-2026")) {
   check("homepage hero links directly to SANGAM", /href="sangam\/">Discover SANGAM/.test(homeDated));
   check("What's On spotlights SANGAM", whatsOn.includes('id="spotlight-sangam-2026"'));
@@ -154,7 +154,7 @@ for (const id of offered) {
   check(`"Next on stage" offers ${id} as something to watch`, !!e && e.kind === "performance", e && (e.kind || "unclassified"));
 }
 // With no ABC performance ahead, the GIDF row (organised by ABC, links to festival/) fills the list until 9 May 2027.
-const gidfOffered = /href="\.\.\/festival\/"/.test(stage);
+const gidfOffered = stage.includes('href="https://gidf.abcdans.com/"');
 check("\"Next on stage\" is not empty", offered.length > 0 || gidfOffered);
 
 /* /learn/ claimed "Ten weekly classes" over a grid of eight, with Wednesday
@@ -317,8 +317,8 @@ check("online coaching is Zoom", learn.includes("Zoom"));
 check("learn coaching/Garba CTAs point to swapnil.dance", (learn.match(/href="https:\/\/swapnil\.dance\/workshops\/" target="_blank" rel="noopener"/g) || []).length === 3);
 check("no learn coaching/workshop CTA routes to contact", !/href="\.\.\/contact\/"[^>]*>(Ask about (private )?coaching|Bring a Garba)/.test(learn));
 const festival = readFileSync(join(ROOT, "festival/index.html"), "utf8");
-check("Edition Five 7–9 May 2027", /7[—–-]9/.test(festival) && festival.includes("May 2027"));
-check("no invented 2027 faculty/tickets", !/2027 faculty|tickets on sale|buy tickets/i.test(festival));
+check("festival redirects to the official GIDF site", festival.includes('rel="canonical" href="https://gidf.abcdans.com/"') && festival.includes('href="https://gidf.abcdans.com/"') && festival.includes('location.replace(target.href)'));
+check("festival migration preserves useful deep links", festival.includes('"#edition-five":"#pass"') && festival.includes('"#expect":"#festival"') && festival.includes('"#archive":"#editions"'));
 const about = readFileSync(join(ROOT, "about/index.html"), "utf8");
 check("about keeps #story anchor", about.includes('id="story"'));
 check("founded 2017 in about copy", about.includes("founded ABC in 2017") || about.includes("Since 2017"));
@@ -326,7 +326,7 @@ check("founded 2017 in about copy", about.includes("founded ABC in 2017") || abo
 /* ---------- v4.4 (Codex F-06.2/3): copy lint + duplicate headings ---------- */
 const FULL_PAGES = [
   "index.html", "book/index.html", "learn/index.html", "whats-on/index.html",
-  "festival/index.html", "about/index.html", "contact/index.html",
+  "about/index.html", "contact/index.html",
   "learn-to-dance-bollywood/index.html",
   ...["lesson-1-step-touch","lesson-1-dip-variations","lesson-2-dip","lesson-2-swings",
       "lesson-3-around-the-world","lesson-3-sexy-girl","lesson-4-cross","lesson-4-flowers",

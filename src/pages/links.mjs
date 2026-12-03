@@ -67,7 +67,7 @@ const dated = [
     until: e.end,
   })),
   row({ tag: "Save the date", meta: "7–9 May 2027 · Ghent", title: "Gent India Dans Festival", sub: "Edition Five · organised by ABC",
-    href: "../festival/", img: { src: "../assets/img/gidf/edition-five-2027.jpg", w: 1080, h: 1350 }, until: "2027-05-09" }),
+    href: "https://gidf.abcdans.com/", img: { src: "../assets/img/gidf/edition-five-2027.jpg", w: 1080, h: 1350 }, until: "2027-05-09" }),
 ];
 
 const evergreen = [

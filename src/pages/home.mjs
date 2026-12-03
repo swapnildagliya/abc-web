@@ -36,7 +36,7 @@ function eventCard(e) {
 // too. It is not in events.json (no agenda entry exists yet), so the card is
 // written here and expires by data-until like every other card.
 const gidfCard = posterCard({
-  until: "2027-05-09", href: "festival/", datetime: "2027-05-07", badge: ["MAY", "07\u201309"],
+  until: "2027-05-09", href: "https://gidf.abcdans.com/", datetime: "2027-05-07", badge: ["MAY", "07\u201309"],
   img: { src: "assets/img/gidf/edition-five-2027.jpg", w: 1080, h: 1350,
     alt: "Gent India Dans Festival Edition Five poster — Until we dance again, 7 to 9 May 2027" },
   title: "Gent India Dans Festival", sub: "Edition Five · May 2027 · organised by ABC", where: "Ghent",

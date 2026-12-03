@@ -7,7 +7,7 @@ const require = createRequire(process.env.PLAYWRIGHT_DIR || import.meta.url);
 const { chromium, webkit } = require("playwright");
 
 const BASE = process.argv[2] || "http://localhost:4173";
-const PAGES = ["/", "/book/", "/learn/", "/whats-on/", "/festival/", "/about/", "/contact/", "/learn-to-dance-bollywood/", "/learn-to-dance-bollywood/lesson-1-step-touch/"];
+const PAGES = ["/", "/book/", "/learn/", "/whats-on/", "/about/", "/contact/", "/learn-to-dance-bollywood/", "/learn-to-dance-bollywood/lesson-1-step-touch/"];
 const SIZES = [
   { name: "desktop", width: 1512, height: 982 },
   { name: "tablet", width: 1024, height: 768 },
@@ -208,7 +208,6 @@ for (const [engineName, engine] of [["chromium", chromium], ["webkit", webkit]])
     ["/learn/", ["#classes .class-cell h3", ".inner-hero h1"]],
     ["/whats-on/", [".agenda-feature", ".event-detail summary", "#past-events summary"]],
     ["/book/", ["#productions", "#offers .card", ".inner-hero-visual img"]],
-    ["/festival/", ["#edition-five", ".gallery .frame", ".edition-card", ".reel-stills img"]],
     ["/contact/", [".contact-options", "#refunds summary"]],
   ];
   for (const [path, selectors] of NJ_CHECKS) {

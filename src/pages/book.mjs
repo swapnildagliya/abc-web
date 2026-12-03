@@ -17,7 +17,7 @@ const nextOnStage = eventSets(rawEvents.events).upcoming.filter(e => e.kind === 
 // Not in events.json (same as the homepage gidfCard), so the row is written here
 // and drops out at build time once the festival has ended.
 const gidfRow = BUILD_TODAY <= "2027-05-09"
-  ? `<a class="fx" href="../festival/" data-preview="../assets/img/gidf/edition-five-2027.jpg"><small>7–9 MAY</small><span><strong>Gent India Dans Festival</strong><em>Ghent · Edition Five · organised by ABC</em></span><b>↗</b></a>`
+  ? `<a class="fx" href="https://gidf.abcdans.com/" data-preview="../assets/img/gidf/edition-five-2027.jpg"><small>7–9 MAY</small><span><strong>Gent India Dans Festival</strong><em>Ghent · Edition Five · organised by ABC</em></span><b>↗</b></a>`
   : "";
 
 const stageRow = (e) => {

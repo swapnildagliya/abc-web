@@ -2,6 +2,7 @@
 // site must run from any folder with no absolute local paths.
 
 export const SITE = "https://abcdans.com";
+export const GIDF = "https://gidf.abcdans.com/";
 
 export const ORG_SCHEMA = JSON.stringify({
   "@context": "https://schema.org", "@type": "Organization",
@@ -82,7 +83,7 @@ ${page.curtain ? `  <div class="curtain" role="presentation" aria-hidden="true">
       ${[
         ["book/", "Performances"], ["productions/", "Productions"], ["learn/", "Classes"], ["whats-on/", "What’s on"],
         ["festival/", "Festival"], ["about/", "About"], ["contact/", "Contact"],
-      ].map(([href, label]) => `<a href="${rel}${href}"${page.nav === href ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
+      ].map(([href, label]) => `<a href="${href === 'festival/' ? GIDF : rel + href}"${page.nav === href ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
     </nav>
     <div class="header-actions">
       <a class="header-cta" href="${cta.href}">${cta.label} <span>${cta.glyph}</span></a>
@@ -105,7 +106,7 @@ ${page.curtain ? `  <div class="curtain" role="presentation" aria-hidden="true">
         ["about/", "About ABC", "The company and its story"],
       ].map(([href, word, sub], i) => {
         const current = page.nav === href ? ' aria-current="page"' : "";
-        return `<li class="menu-step"><a href="${rel}${href}"${current}><small>0${i + 1}</small><span class="menu-word">${word}</span><em>${sub}</em></a></li>`;
+        return `<li class="menu-step"><a href="${href === 'festival/' ? GIDF : rel + href}"${current}><small>0${i + 1}</small><span class="menu-word">${word}</span><em>${sub}</em></a></li>`;
       }).join("\n      ")}
     </ol>
     <a class="menu-contact menu-step" href="${rel}contact/"${page.nav === "contact/" ? ' aria-current="page"' : ""}>Tell us what you’re planning →</a>
@@ -127,7 +128,7 @@ export function footer(rel) {
         </a>
         <p class="footer-tag">Indian dance with roots, context and joy.</p>
       </div>
-      <nav aria-label="Explore"><span>Explore</span><a href="${rel}book/">Performances</a><a href="${rel}productions/">Productions</a><a href="${rel}learn/">Classes</a><a href="${rel}whats-on/">What’s on</a><a href="${rel}festival/">Festival</a></nav>
+      <nav aria-label="Explore"><span>Explore</span><a href="${rel}book/">Performances</a><a href="${rel}productions/">Productions</a><a href="${rel}learn/">Classes</a><a href="${rel}whats-on/">What’s on</a><a href="${GIDF}">Festival</a></nav>
       <nav aria-label="Company"><span>Company</span><a href="${rel}about/">About ABC</a><a href="${rel}contact/">Contact</a><a href="${rel}contact/#refunds">Refund policy</a><a href="${rel}privacy/">Privacy</a></nav>
       <nav aria-label="Follow"><span>Follow</span><a href="https://instagram.com/abollywoodcompany" target="_blank" rel="noopener">Instagram ↗</a><a href="https://facebook.com/abollywoodcompany" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.youtube.com/c/swapkebolly" target="_blank" rel="noopener">Swapnil on YouTube ↗</a><a href="https://www.shoonyadance.com/abc-news" target="_blank" rel="noopener">ABC news ↗</a></nav>
       <div class="footer-address"><span>Home base</span><p>Shoonya Dance Centre<br>Stapelplein 41<br>9000 Ghent, Belgium</p></div>
