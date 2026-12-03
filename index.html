@@ -40,6 +40,11 @@
 .company-section p { max-width:52ch; margin-bottom:1rem; }
 .company-ensemble { align-items:center; }
 @media(max-width:720px){.company-pair{grid-template-columns:1fr}.page-home .abc-opening{min-height:84svh;padding-bottom:5rem}.abc-opening::after{background:linear-gradient(0deg,rgba(8,10,16,.94),rgba(8,10,16,.12))}}
+.benenwerk-print { box-sizing:border-box; position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; aspect-ratio:16/10; padding:6%; margin-bottom:1rem; background:#192dc8; color:#ffe13b; container-type:inline-size; }
+.benenwerk-print::after { content:""; position:absolute; z-index:-1; width:70%; aspect-ratio:1; right:-36%; top:5%; border:1.5rem solid currentColor; border-radius:50%; box-shadow:0 0 0 1.4rem #192dc8,0 0 0 2.8rem currentColor; opacity:.5; }
+.benenwerk-print strong { display:block; font-size:clamp(2rem,14cqw,6rem); line-height:.9; letter-spacing:-.05em; }
+.benenwerk-print em { font-family:var(--serif); font-weight:400; }
+.benenwerk-print span,.benenwerk-print small { font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
 </style>
 </head>
 <body class="page-home">
@@ -79,8 +84,8 @@
 </section>
 <section class="company-section t-bone" aria-labelledby="recent"><h2 id="recent">Recently <em>on stage.</em></h2>
 <div class="company-pair">
-<article><a href="sangam/"><img src="assets/img/sangam/sangam-river.jpg" alt="A dancer lifts a river of blue fabric in Sangam" loading="lazy"></a><p class="label">7–8 November 2026 · Shoonya Theatre, Ghent</p><h3>Sangam</h3><p>Two sold-out performances brought a village, a child and a river to the stage in ABC’s 70-minute production.</p><a href="sangam/#trailer">Watch the Sangam trailer →</a></article>
-<article><img src="assets/img/events/benenwerk-2026.jpg" alt="ABC performing outdoors at Benenwerk in Bruges" loading="lazy"><p class="label">2026 · Bruges</p><h3>Benenwerk</h3><p>ABC took its ensemble outdoors for Benenwerk in Bruges.</p><a href="whats-on/#past-events">Explore past appearances →</a></article>
+<article><a href="sangam/"><img src="assets/img/sangam/sangam-ensemble.jpg" alt="The Sangam ensemble dancing in red and turquoise costumes across the stage" loading="lazy"></a><p class="label">7–8 November 2026 · Shoonya Theatre, Ghent</p><h3>Sangam</h3><p>Two sold-out performances brought a village, a child and a river to the stage in ABC’s 70-minute production.</p><a href="sangam/#trailer">Watch the Sangam trailer →</a></article>
+<article><div class="benenwerk-print" role="img" aria-label="Benenwerk in Brugge, 8 August 2026. A cobalt and yellow event graphic."><span>Brugge</span><strong>Benen<em>werk</em></strong><small>08.08.26</small></div><p class="label">2026 · Bruges</p><h3>Benenwerk</h3><p>ABC took its ensemble outdoors for Benenwerk in Bruges.</p><a href="whats-on/#past-events">Explore past appearances →</a></article>
 </div></section>
 <section class="company-section t-night" aria-labelledby="work"><h2 id="work">On <em>your stage.</em></h2>
 <div class="company-pair">
