@@ -133,6 +133,17 @@ const body = `
       </div>
     </section>
 
+    <section class="scene-pad t-night" id="trailer" aria-labelledby="trailer-title">
+      <div class="intro">
+        <h2 id="trailer-title">Official <em class="solo">trailer.</em></h2>
+        <div class="intro-copy"><p>See Sangam on stage in Ghent.</p></div>
+      </div>
+      <div class="frame" style="aspect-ratio:16/9; width:100%; max-width:860px; background:#0b0b0b">
+        <iframe src="https://www.youtube-nocookie.com/embed/FagAiXBgyds" title="Sangam official trailer" loading="lazy" style="border:0; width:100%; height:100%; display:block" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <p style="margin-top:1rem"><a class="button button-outline" href="https://www.youtube.com/watch?v=FagAiXBgyds" target="_blank" rel="noopener">Watch on YouTube <span>↗</span></a></p>
+    </section>
+
     <section class="scene-pad t-paper" id="story" data-scene data-cue="the story">
       <div class="intro">
         <h2 class="fx">Where souls<br><em class="solo">meet.</em></h2>
