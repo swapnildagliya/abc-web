@@ -26,6 +26,21 @@
   <meta name="twitter:image" content="https://abcdans.com/assets/img/social/abc-home-h1.jpg">
   <script type="application/ld+json" data-publish-schema>{"@context":"https://schema.org","@type":"Organization","@id":"https://abcdans.com/#organization","name":"ABC a bollywood company","url":"https://abcdans.com/","logo":"https://abcdans.com/assets/img/abc-mark-clean.png","foundingDate":"2017","founder":{"@type":"Person","name":"Swapnil Dagliya"},"address":{"@type":"PostalAddress","streetAddress":"Stapelplein 41","postalCode":"9000","addressLocality":"Ghent","addressCountry":"BE"},"sameAs":["https://instagram.com/abollywoodcompany","https://facebook.com/abollywoodcompany"]}</script>
   <!-- publish-meta:end -->
+<style>
+.page-home .abc-opening { position:relative; isolation:isolate; display:flex; align-items:flex-end; padding:7rem 5vw 6rem; min-height:88svh; }
+.page-home .abc-opening-film { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#10121a; }
+.page-home .abc-opening-copy { position:relative; z-index:1; max-width:42rem; pointer-events:none; text-shadow:0 2px 8px #000; }
+.abc-opening-copy a { pointer-events:auto; text-shadow:none; }
+.abc-opening::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(8,10,16,.85),transparent 80%),linear-gradient(0deg,rgba(8,10,16,.48),transparent 65%); bottom:3.3rem; }
+.company-section { padding:clamp(3rem,7vw,7rem) 5vw; }
+.company-section h2 { font-size:clamp(2.4rem,5vw,5rem); margin-bottom:1.5rem; }
+.company-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,4vw,4rem); }
+.company-section img,.company-section video { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; margin-bottom:1rem; }
+.company-section article h3 { font-size:clamp(1.6rem,3vw,2.8rem); margin:.5rem 0; }
+.company-section p { max-width:52ch; margin-bottom:1rem; }
+.company-ensemble { align-items:center; }
+@media(max-width:720px){.company-pair{grid-template-columns:1fr}.page-home .abc-opening{min-height:84svh;padding-bottom:5rem}.abc-opening::after{background:linear-gradient(0deg,rgba(8,10,16,.94),rgba(8,10,16,.12))}}
+</style>
 </head>
 <body class="page-home">
 
@@ -62,10 +77,17 @@
     <source src="assets/media/hero-loop-1080p.mp4" type="video/mp4">
   </video>
 </section>
-<section class="abc-repertoire t-bone" aria-label="Explore the company’s work">
-  <article><p class="label">Performances</p><h2>A show for <em>your event.</em></h2><p>Explore Bollywood, Garba and folk sets for your stage or celebration.</p><a class="button button-dark" href="book/#watch">Watch performance highlights</a></article>
-  <article><p class="label">Productions</p><h2>Stories <em>on stage.</em></h2><p>Discover Sangam and The Four Loves, two original works by the company.</p><a class="button button-dark" href="productions/">Explore the productions</a></article>
-</section>
+<section class="company-section t-bone" aria-labelledby="recent"><h2 id="recent">Recently <em>on stage.</em></h2>
+<div class="company-pair">
+<article><a href="sangam/"><img src="assets/img/sangam/sangam-river.jpg" alt="A dancer lifts a river of blue fabric in Sangam" loading="lazy"></a><p class="label">7–8 November 2026 · Shoonya Theatre, Ghent</p><h3>Sangam</h3><p>Two sold-out performances brought a village, a child and a river to the stage in ABC’s 70-minute production.</p><a href="sangam/#trailer">Watch the Sangam trailer →</a></article>
+<article><img src="assets/img/events/benenwerk-2026.jpg" alt="ABC performing outdoors at Benenwerk in Bruges" loading="lazy"><p class="label">2026 · Bruges</p><h3>Benenwerk</h3><p>ABC took its ensemble outdoors for Benenwerk in Bruges.</p><a href="whats-on/#past-events">Explore past appearances →</a></article>
+</div></section>
+<section class="company-section t-night" aria-labelledby="work"><h2 id="work">On <em>your stage.</em></h2>
+<div class="company-pair">
+<article><video controls playsinline preload="none" poster="assets/media/booking/desi-girl.jpg" aria-label="ABC performance highlights"><source src="assets/media/booking/highlights.mp4" type="video/mp4"></video><h3>Performances for events</h3><p>See how Bollywood, Garba and Ghoomar work in a live set. We shape the programme around your audience and occasion.</p><a class="button button-outline" href="book/">Explore performance formats</a></article>
+<article><img src="assets/img/sangam/hero-desktop.jpg" alt="The painted river from Sangam" loading="lazy"><h3>Full-length productions</h3><p>In Sangam, a village waits for water. The Four Loves follows devotion, family, romance and connection through dance.</p><a class="button button-outline" href="productions/">Explore both productions</a></article>
+</div></section>
+<section class="company-section company-pair company-ensemble t-yellow" aria-labelledby="ensemble"><img src="assets/img/abc/garba-company-gala2023-backaert.jpg" alt="The company performing Garba together" loading="lazy"><div><p class="label">Ghent · Founded in 2017</p><h2 id="ensemble">Meet the <em>company.</em></h2><p>Thirteen dancers rehearse together each week in Ghent. Under artistic director Swapnil Dagliya, the ensemble brings Bollywood, Indian folk and semi-classical dance to stages across Belgium and Europe.</p><a class="button button-dark" href="about/#ensemble">Meet the dancers</a></div></section>
 <section class="abc-close t-blue"><h2>Bring ABC to your stage.</h2><a class="button button-yellow" href="contact/#book">Book a performance</a></section></main>
 <script>
   const openingFilm = document.querySelector(".abc-opening-film");
