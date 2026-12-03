@@ -146,8 +146,8 @@
   loadDesktopReel(openingFilm);
   const trailerLayer = document.querySelector(".opening-trailer");
   let trailerCues = [
-    { from: 4, until: 10, trailerStart: 14 },
-    { from: 21, until: 27, trailerStart: 32 }
+    { from: 3, until: 9, trailerStart: 14 },
+    { from: 12, until: 18, trailerStart: 32 }
   ];
   openingFilm.addEventListener("loadedmetadata", () => {
     if (openingFilm.duration < 11) {
@@ -156,6 +156,9 @@
         { from: 6, until: 8.5, trailerStart: 32 }
       ];
     }
+  });
+  openingFilm.addEventListener("timeupdate", () => {
+    if (openingFilm.duration > 18.5 && openingFilm.currentTime >= 18) openingFilm.currentTime = 0;
   });
   let trailer;
   let ready = false;
