@@ -83,7 +83,7 @@
     <div class="button-row"><a class="button button-yellow" href="contact/#book">Book a performance</a><a class="button button-outline" href="whats-on/">What’s on</a></div>
   </div>
   <video class="abc-opening-film" aria-hidden="true" disablepictureinpicture muted loop playsinline preload="metadata" poster="assets/img/gidf/finale-hero.jpg" >
-    <source src="assets/media/hero-loop-phone-cut.mp4" media="(max-width: 720px)" type="video/mp4">
+    <source src="assets/media/phone-hq.mp4" media="(max-width: 720px)" type="video/mp4">
     <source src="assets/media/hero-loop-desktop-cut.mp4" type="video/mp4">
   </video>
   <div class="opening-trailer" aria-hidden="true"><div id="sangam-hero-player"></div></div>
@@ -103,6 +103,47 @@
 <section class="abc-close t-blue"><h2>Bring ABC to your stage.</h2><a class="button button-yellow" href="contact/#book">Book a performance</a></section></main>
 <script>
   const openingFilm = document.querySelector(".abc-opening-film");
+  function loadDesktopReel(video) {
+    if (matchMedia("(max-width: 720px)").matches) return;
+    const directory = "assets/media/hq/";
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = directory + "reel.m3u8";
+      return;
+    }
+    const codec = 'video/mp4; codecs="avc1.640028"';
+    if (!window.MediaSource?.isTypeSupported(codec)) return;
+    const media = new MediaSource();
+    const mediaUrl = URL.createObjectURL(media);
+    media.addEventListener("sourceopen", async () => {
+      try {
+        const buffer = media.addSourceBuffer(codec);
+        const response = await fetch(directory + "reel.m3u8");
+        if (!response.ok) throw new Error("Missing playlist");
+        const playlist = await response.text();
+        const files = ["init.mp4", ...playlist.split(/\r?\n/).filter(line => /^part-\d+\.m4s$/.test(line))];
+        if (files.length < 2) throw new Error("Missing video segments");
+        for (const file of files) {
+          const segment = await fetch(directory + file);
+          if (!segment.ok) throw new Error("Missing video segment");
+          const bytes = await segment.arrayBuffer();
+          await new Promise((resolve, reject) => {
+            buffer.addEventListener("updateend", resolve, { once: true });
+            buffer.addEventListener("error", reject, { once: true });
+            buffer.appendBuffer(bytes);
+          });
+        }
+        media.endOfStream();
+      } catch {
+        const resume = !video.paused;
+        video.src = "assets/media/hero-loop-desktop-cut.mp4";
+        if (resume) video.play().catch(() => {});
+      } finally {
+        URL.revokeObjectURL(mediaUrl);
+      }
+    }, { once: true });
+    video.src = mediaUrl;
+  }
+  loadDesktopReel(openingFilm);
   const trailerLayer = document.querySelector(".opening-trailer");
   let trailerCues = [
     { from: 4, until: 10, trailerStart: 14 },
