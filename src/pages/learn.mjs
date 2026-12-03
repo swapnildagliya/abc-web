@@ -3,10 +3,10 @@ import { page, SITE, routeBar, marquee } from "../shell.mjs";
 const FAQ_SCHEMA = JSON.stringify({
   "@context": "https://schema.org", "@type": "FAQPage",
   mainEntity: [
-    { "@type": "Question", name: "Do I need dance experience?", acceptedAnswer: { "@type": "Answer", text: "Yoga and Dance Flow are open level in spring 2027. Bollyfolk, Bhangra, Indian Semi-Classical and Bollywood are Level 2 or 3; Bhangra and Semi-Classical have linked starter series. Check Shoonya for level advice." } },
-    { "@type": "Question", name: "What does spring 2027 cost?", acceptedAnswer: { "@type": "Answer", text: "For a full spring run of 15 lessons, Shoonya lists €186 full price for a 60-minute weekly class and €217 for a 75-minute class. Shorter runs and reduced rates vary by class; check Shoonya before registering." } },
-    { "@type": "Question", name: "How long is the semester?", acceptedAnswer: { "@type": "Answer", text: "The semester runs from 14 September 2026 to 30 January 2027, with 14 to 16 weekly sessions depending on the class." } },
-    { "@type": "Question", name: "Is there an age limit?", acceptedAnswer: { "@type": "Answer", text: "Most classes are open from age 12. Yoga is open from age 16. There is no upper age limit for open-level classes." } },
+    { "@type": "Question", name: "Do I need dance experience?", acceptedAnswer: { "@type": "Answer", text: "Wednesday Bollyfolk, Yoga and Dance Flow are open level. Tuesday Bollyfolk, Bhangra and Indian Semi-Classical are Level 2; Bollywood is offered at Levels 2 and 3. Bhangra and Indian Semi-Classical also have linked four-week starter series." } },
+    { "@type": "Question", name: "What does spring 2027 cost?", acceptedAnswer: { "@type": "Answer", text: "Prices vary by class, lesson length and number of sessions. Check Shoonya’s current prices and reduced rates before registering." } },
+    { "@type": "Question", name: "How long is the semester?", acceptedAnswer: { "@type": "Answer", text: "The spring semester runs from 15 February to 12 June 2027. The free trial week is 15–20 February." } },
+    { "@type": "Question", name: "Is there an age limit?", acceptedAnswer: { "@type": "Answer", text: "Most weekly classes are open from age 12. Check the listing for the age and level of the class you want to join." } },
   ],
 });
 
@@ -14,7 +14,7 @@ const def = {
   depth: 1,
   nav: "learn/",
   title: "Indian dance classes in Ghent — ABC",
-  desc: "Indian dance classes in Ghent with Swapnil Dagliya: Bollyfolk, Bollywood, Bhangra, Garba, semi-classical, technique and yoga.",
+  desc: "Spring 2027 classes in Ghent with Swapnil Dagliya: Bollyfolk, Bollywood, Bhangra, Indian Semi-Classical, Dance Flow and Yoga at Shoonya Dance Centre.",
   canonical: `${SITE}/learn/`,
   themeColor: "#FBC70F",
   ogImage: `${SITE}/assets/img/events/opendeurdag-2026.jpg`,
@@ -31,12 +31,12 @@ const body = `
       <p class="ghost" aria-hidden="true">TRY</p>
       <p class="inner-index" aria-hidden="true">02 · Classes</p>
       <div class="inner-hero-copy">
-        <p class="inner-kicker fx">Weekly classes · Shoonya Dance Centre · Ghent</p>
+        <p class="inner-kicker fx">Spring 2027 weekly classes · Shoonya Dance Centre · Ghent</p>
         <h1 id="page-title"><span class="mask-line"><span>Start where</span></span><span class="mask-line"><span><em class="solo">your feet are.</em></span></span></h1>
-        <p class="inner-hero-lead fx">Weekly classes are run by Shoonya Dance Centre: nine weekly classes with Swapnil Dagliya, from your first Bollyfolk step to advanced Bollywood and Indian semi-classical work.</p>
+        <p class="inner-hero-lead fx">Nine weekly classes with Swapnil Dagliya at Shoonya Dance Centre, from open-level Bollyfolk and Dance Flow to Bollywood and Indian Semi-Classical. The spring semester runs from 15 February to 12 June 2027.</p>
         <div class="button-row fx">
           <a class="button button-dark" href="#classes">See the timetable <span>↓</span></a>
-          <a class="button button-outline" href="https://www.shoonyadance.com/register" target="_blank" rel="noopener">Register at Shoonya <span>↗</span></a>
+          <a class="button button-outline" href="https://schedule.shoonyadance.com/register/" target="_blank" rel="noopener">Register at Shoonya <span>↗</span></a>
         </div>
       </div>
       <div class="inner-hero-visual contain" style="align-self:end">
@@ -54,54 +54,56 @@ const body = `
         <h2 class="fx">What do you<br><em class="solo">want from it?</em></h2>
         <div class="intro-copy fx">
           <p>Indian dance is not one style, and beginners are not one kind of person. Choose by the feeling you want, then let technique grow from there.</p>
-          <p>Classes take place at Shoonya Dance Centre in Ghent and run from September 2026 to January 2027.</p>
+          <p>Try a class for free during Shoonya’s trial week, 15–20 February 2027.</p>
         </div>
       </div>
       <div class="card-grid">
-        <article class="card fx"><small>I am brand new</small><h3>Bollyfolk or Yoga</h3><p>Open-level entry points with no prior dance experience required.</p></article>
+        <article class="card fx"><small>I am brand new</small><h3>Bollyfolk, Dance Flow or Yoga</h3><p>Open-level entry points with no prior dance experience required.</p></article>
         <article class="card fx"><small>I want energy</small><h3>Bhangra</h3><p>Big movement, strong shoulders and the unmistakable lift of the dhol.</p></article>
         <article class="card fx"><small>I want expression</small><h3>Bollywood</h3><p>Drama, musicality and performance energy shaped through choreography.</p></article>
-        <article class="card fx"><small>I want precision</small><h3>Technique or semi-classical</h3><p>Footwork, turns, mudras, alignment and controlled expression.</p></article>
+        <article class="card fx"><small>I want precision</small><h3>Indian Semi-Classical</h3><p>Footwork, turns, mudras, alignment and controlled expression.</p></article>
       </div>
     </section>
 
 
     <section class="scene-pad t-bone" id="classes" data-scene data-cue="the timetable">
-      <p class="label fx">Sep 2026 – Jan 2027</p>
+      <p class="label fx">Spring 2027 · 15 Feb – 12 Jun</p>
       <div class="intro">
         <h2 class="fx">The weekly<br><em class="solo">practice.</em></h2>
         <div class="intro-copy fx">
-          <p>Tuesday, Wednesday and Thursday evenings at Shoonya Dance Centre, Stapelplein 41, Ghent.</p>
+          <p>Nine weekly classes on Tuesday, Wednesday and Thursday in Studio Aakash at Shoonya Dance Centre, Stapelplein 41, Ghent.</p>
           <p>Open-level classes welcome complete beginners. Level 2 and Level 3 build on an Indian dance foundation — the same numbering Shoonya Dance Centre uses, so a class means the same thing wherever you read about it.</p>
         </div>
       </div>
       <div class="schedule">
         <div class="schedule-day fx">
           <div class="schedule-head"><b>Tuesday</b><small>18:30–21:40</small></div>
-          <article class="class-cell"><small>Level 2</small><h3>Bollyfolk</h3><p>Cheraw and Lavani at a quicker pace. Best after an open-level semester.</p></article>
-          <article class="class-cell"><small>Open level · 16+</small><h3>Yoga</h3><p>Iyengar-influenced alignment, breath and stillness for all bodies.</p></article>
-          <article class="class-cell"><small>Open level</small><h3>Indian Dance Technique</h3><p>Alignment, footwork, Kathak turns, mudras and body control.</p></article>
+          <article class="class-cell"><small>18:30–19:30 · Level 2</small><h3>Bollyfolk</h3><p>Indian folk dance at a quicker pace. Best after an open-level semester.</p></article>
+          <article class="class-cell"><small>19:35–20:35 · Open level</small><h3>Yoga</h3><p>Alignment, breath and steady movement for all levels.</p></article>
+          <article class="class-cell"><small>20:40–21:40 · Open level</small><h3>Dance Flow</h3><p>An open-level Indian dance class.</p></article>
         </div>
         <div class="schedule-day fx">
           <div class="schedule-head"><b>Wednesday</b><small>17:20–21:45</small></div>
-          <article class="class-cell"><small>Open level · 16+</small><h3>Yoga</h3><p>The early slot, before the dance evening starts. Same Iyengar-influenced work as Tuesday.</p></article>
-          <article class="class-cell"><small>Open level</small><h3>Bollyfolk</h3><p>The main entry point: Garba and Khoriya this semester.</p></article>
-          <article class="class-cell"><small>Level 2</small><h3>Bhangra</h3><p>Punjabi folk energy, shoulder work, jumps and rhythmic stamina.</p></article>
-          <article class="class-cell"><small>Level 2</small><h3>Indian Semi-Classical</h3><p>Kathak-shaped footwork, mudras, eye expression and precision.</p></article>
+          <article class="class-cell"><small>17:20–18:20 · Open level</small><h3>Yoga</h3><p>The early slot, before the dance evening starts.</p></article>
+          <article class="class-cell"><small>18:30–19:30 · Open level</small><h3>Bollyfolk</h3><p>An entry point into Indian folk dance. No experience needed.</p></article>
+          <article class="class-cell"><small>19:30–20:30 · Level 2</small><h3>Bhangra</h3><p>Punjabi folk energy, shoulder work, jumps and rhythmic stamina.</p></article>
+          <article class="class-cell"><small>20:30–21:45 · Level 2</small><h3>Indian Semi-Classical</h3><p>Kathak-shaped footwork, mudras and expressive movement.</p></article>
         </div>
         <div class="schedule-day fx">
           <div class="schedule-head"><b>Thursday</b><small>18:30–20:30</small></div>
-          <article class="class-cell"><small>Level 2</small><h3>Bollywood</h3><p>Expressive choreography with personality, musicality and drama.</p></article>
-          <article class="class-cell"><small>Level 3</small><h3>Bollywood</h3><p>Technique-first choreography with clean timing and strong posture.</p></article>
+          <article class="class-cell"><small>18:30–19:30 · Level 2</small><h3>Bollywood</h3><p>Expressive choreography with personality, musicality and drama.</p></article>
+          <article class="class-cell"><small>19:30–20:30 · Level 3</small><h3>Bollywood</h3><p>Technique-first choreography with clean timing and strong posture.</p></article>
         </div>
       </div>
       <div class="intro" style="margin-top:3rem">
-        <h2 class="fx">Coming<br><em class="solo">spring 2027.</em></h2>
+        <h2 class="fx">Try a<br><em class="solo">first class.</em></h2>
         <div class="intro-copy fx">
-          <p>Shoonya’s preliminary spring timetable runs from 15 February to 12 June 2027. Swapnil has eight weekly classes at Studio Aakash.</p>
-          <p>Tuesday: Bollyfolk Level 2 at 18:30, Yoga at 19:35, Dance Flow at 20:40. Wednesday: Yoga at 17:20, Bhangra Level 2 at 19:30, Indian Semi-Classical Level 2 at 20:30–21:45. Thursday: Bollywood Level 2 at 18:30 and Level 3 at 19:30.</p>
-          <p>Bhangra and Indian Semi-Classical have linked four-week starter series from 17 February to 10 March. Check Shoonya for updates and registration.</p>
-          <p><a class="button button-dark" href="https://schedule.shoonyadance.com/schedule-spring-2027/" target="_blank" rel="noopener">Spring timetable at Shoonya <span>↗</span></a></p>
+          <p>Free trial week: 15–20 February 2027. Bhangra and Indian Semi-Classical also have linked four-week starter series from 17 February to 10 March.</p>
+          <p>Spring registration for current students started on 30 November 2026. General registration starts on 7 December 2026 at 09:00 (Ghent time).</p>
+          <div class="button-row">
+            <a class="button button-dark" href="https://schedule.shoonyadance.com/register/" target="_blank" rel="noopener">Register at Shoonya <span>↗</span></a>
+            <a class="button button-outline" href="https://schedule.shoonyadance.com/schedule-spring-2027/" target="_blank" rel="noopener">Official spring timetable <span>↗</span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -157,10 +159,10 @@ const body = `
       <p class="label fx">Questions about classes</p>
       <h2 class="fx" style="margin-bottom:1.6rem">Before your<br><em class="solo">first step.</em></h2>
       <div class="folds fx">
-        <details><summary>Do I need dance experience?</summary><div class="fold-body prose"><p>For spring 2027, Yoga and Dance Flow are open level. Bollyfolk, Bhangra, Indian Semi-Classical and Bollywood are Level 2 or 3. Bhangra and Semi-Classical have linked starter series. <a href="https://schedule.shoonyadance.com/schedule-spring-2027/">Check Shoonya’s timetable</a> for level advice.</p></div></details>
-        <details><summary>What does spring 2027 cost?</summary><div class="fold-body prose"><p>For a full run of 15 lessons, Shoonya lists €186 full price for a 60-minute weekly class and €217 for a 75-minute class. Shorter runs and reduced rates vary by class. <a href="https://schedule.shoonyadance.com/register/">Check Shoonya’s current prices</a> before registering.</p></div></details>
-        <details><summary>How long is the semester?</summary><div class="fold-body prose"><p>The semester runs from 14 September 2026 to 30 January 2027, with 14 to 16 weekly sessions depending on the class.</p></div></details>
-        <details><summary>Is there an age limit?</summary><div class="fold-body prose"><p>Most classes are open from age 12. Yoga is open from age 16. There is no upper age limit for open-level classes.</p></div></details>
+        <details><summary>Do I need dance experience?</summary><div class="fold-body prose"><p>Wednesday Bollyfolk, Yoga and Dance Flow are open level. Tuesday Bollyfolk, Bhangra and Indian Semi-Classical are Level 2; Bollywood is offered at Levels 2 and 3. Bhangra and Indian Semi-Classical also have linked four-week starter series. <a href="https://schedule.shoonyadance.com/schedule-spring-2027/">Check Shoonya’s timetable</a> for level advice.</p></div></details>
+        <details><summary>What does spring 2027 cost?</summary><div class="fold-body prose"><p>Prices vary by class, lesson length and number of sessions. <a href="https://schedule.shoonyadance.com/register/">Check Shoonya’s current prices and reduced rates</a> before registering.</p></div></details>
+        <details><summary>How long is the semester?</summary><div class="fold-body prose"><p>The spring semester runs from 15 February to 12 June 2027. The free trial week is 15–20 February.</p></div></details>
+        <details><summary>Is there an age limit?</summary><div class="fold-body prose"><p>Most weekly classes are open from age 12. Check the listing for the age and level of the class you want to join.</p></div></details>
       </div>
     </section>
 
@@ -170,34 +172,17 @@ const body = `
           <p class="label fx">All the detail</p>
           <h2 class="fx">Choose with<br><em class="solo">confidence.</em></h2>
         </div>
-        <p class="intro-copy fx">Full class descriptions, online coaching and touring workshop information—kept out of the way until you want it.</p>
+        <p class="intro-copy fx">Class guidance, online coaching and touring workshop information.</p>
       </div>
       <div class="folds fx">
         <details id="class-guide"><summary>Weekly classes in Ghent</summary><div class="fold-body prose">
-          <h2>Indian dance classes in Ghent — with Swapnil Dagliya</h2>
-          <p>Swapnil Dagliya — Artistic Director of ABC a bollywood company, trained at Broadway Dance Center (New York) and Opus Ballet (Florence) — teaches nine weekly Indian dance classes at Shoonya Dance Centre in Ghent. Bollywood, Bhangra, Bollyfolk, Garba, Semi-Classical, Indian Technique, and Yoga. Semester: Sep 2026 – Jan 2027.</p>
+          <h2>Indian dance classes in Ghent with Swapnil Dagliya</h2>
+          <p>Swapnil Dagliya, artistic director of ABC a bollywood company and co-founder of Shoonya Dance Centre, teaches nine weekly classes in Studio Aakash this spring: Bollyfolk, Bollywood, Bhangra, Indian Semi-Classical, Dance Flow and Yoga.</p>
           <h3>Which class is right for me?</h3>
-          <p><strong>I'm a total beginner and just want to have fun.</strong> Start with Bollyfolk (Wed) or Yoga — no experience needed.</p>
-          <p><strong>I want a massive cardio workout.</strong> You'll love Bhangra — high-energy, full-body, loud. Bollyfolk (Wed) is a great entry point first.</p>
-          <p><strong>I love the drama and expressions of Bollywood films.</strong> Bollywood is your match — expressive choreography, personality, and performance energy.</p>
-          <p><strong>I want to improve my balance, spins, and grace.</strong> Join Indian Semi-Classical or Indian Dance Technique — both focus on precision and control.</p>
-          <h3>Enrollment opens twice a year. Your first week is always free.</h3>
-          <p><strong>🍂 Fall/Winter semester (Sept – Feb).</strong> The fall semester runs from 14 September 2026 to 30 January 2027, with breaks for autumn (1–8 Nov) and winter holidays (20 Dec – 10 Jan). Registration opens at <a href="https://shoonyadance.com" target="_blank" rel="noopener">shoonyadance.com</a>.</p>
-          <p><strong>🌷 Spring/Summer semester (Feb – June).</strong> The spring semester runs from 15 February to 12 June 2027, with a break for Easter holidays. Free trial week: 15–20 February 2027. Current students can register from 30 November 2026 at 09:00; general registration opens 7 December at 09:00. <a href="https://schedule.shoonyadance.com/register/">Check Shoonya for updates</a>.</p>
-          <p><strong>🔥 Winter &amp; Summer intensives.</strong> Between semesters, Swapnil Dagliya hosts multi-day Indian dance intensives at Shoonya Dance Centre. These bootcamps are designed to fast-track technique and act as a bridge into Level 2 or Level 3 classes the following semester.</p>
-          <h3>Swapnil's classes · Sep 2026 – Jan 2027 · Shoonya Dance Centre, Ghent</h3>
-          <h4>Tuesday evenings · 18:30–21:40</h4>
-          <p><strong>Bollyfolk.</strong> Taught by Swapnil Dagliya. One or two regional folk traditions per semester — more complex choreography and a faster pace. This semester: Cheraw (bamboo dance from Mizoram) and Lavani (theatrical folk dance from Maharashtra). Best after a semester of Wednesday Bollyfolk. Age 12+.</p>
-          <p><strong>Yoga.</strong> Iyengar-influenced yoga taught by Swapnil Dagliya, who completed his training in Pune in 2011. Emphasis on alignment, breath, and stillness. Open to all bodies and all levels. Age 16+.</p>
-          <p><strong>Indian Dance Technique.</strong> Taught by Swapnil Dagliya. No choreography — just foundations: alignment, footwork, Kathak turns (chakkars), mudras, and body control. The class that makes every other Indian dance style feel cleaner and stronger. All levels. Age 12+.</p>
-          <h4>Wednesday evenings · 17:20–21:45</h4>
-          <p><strong>Yoga.</strong> The early slot, before the dance evening starts — the same Iyengar-influenced work as Tuesday. Open to all bodies and all levels. Age 16+.</p>
-          <p><strong>Bollyfolk.</strong> Taught by Swapnil Dagliya. The main entry point into Indian dance at Shoonya — a different regional folk tradition each semester. This semester: Garba from Gujarat and Khoriya from Haryana. No experience needed. Age 12+.</p>
-          <p><strong>Bhangra.</strong> Taught by Swapnil Dagliya. The harvest dance of Punjab — high-energy, strong shoulder work, big jumps, and the unmistakable lift of the dhol drum. For dancers with an Indian dance foundation or one year of experience. Age 12+.</p>
-          <p><strong>Indian Semi-Classical.</strong> Taught by Swapnil Dagliya. Between Kathak and Bollywood — precise footwork, mudras, and eye expression. For dancers with an Indian dance foundation or two years of experience. Age 12+.</p>
-          <h4>Thursday evenings · 18:30–20:30</h4>
-          <p><strong>Bollywood.</strong> Taught by Swapnil Dagliya. Expressive choreographies — some lyrical, some high-energy — with a focus on personality and drama. A good fit after a semester of Bollyfolk, or with a general dance background. Age 12+.</p>
-          <p><strong>Bollywood.</strong> Taught by Swapnil Dagliya. Technique-first. Choreographies lean toward semi-classical — clean footwork, strong posture, tight timing. Best for dancers with 3+ years of experience. Top dancers may be invited to join ABC. Age 12+.</p>
+          <p><strong>I’m new to dance.</strong> Start with Wednesday Bollyfolk or Tuesday Dance Flow. Yoga is also open level on both Tuesday and Wednesday.</p>
+          <p><strong>I’m ready for the next level.</strong> Try Tuesday Bollyfolk, Wednesday Bhangra or Indian Semi-Classical, or Thursday Bollywood. Bhangra and Indian Semi-Classical also have linked starter series.</p>
+          <h3>Spring dates and registration</h3>
+          <p>Classes run from 15 February to 12 June 2027. The free trial week is 15–20 February. For class dates, age guidance and registration, check <a href="https://schedule.shoonyadance.com/schedule-spring-2027/">Shoonya’s official spring timetable</a> and <a href="https://schedule.shoonyadance.com/register/">registration information</a>.</p>
         </div></details>
         <details id="online"><summary>Learn online</summary><div class="fold-body prose">
           <p class="lede">1:1 private coaching · Online via Zoom · Worldwide</p>
@@ -229,3 +214,4 @@ const body = `
 
 export const outputs = () => [{ path: "learn/index.html", html: page(def, body) }];
 export default { def, body: () => page(def, body) };
+
