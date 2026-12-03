@@ -688,3 +688,24 @@
   .film-hero .date-stamp { transform: rotate(-2.4deg); }
   .film-hero-now, .film-hero-cue { display: none; }
 }
+
+/* Company pages: let film carry movement and keep the text available on arrival. */
+.site-menu ol a { display: block; }
+.js:not(.reduce) [data-scene].is-on :is(.fx,.fx-left,.fx-right,.fx-scale,.fx-tilt,.solo,.mask-line > span) { animation: none; }
+.abc-opening,.abc-repertoire,.abc-close { padding: clamp(2rem,5vw,5rem) var(--gutter,5vw); }
+.abc-opening { padding-top:clamp(6rem,9vw,9rem); display:grid;grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);align-items:center;gap:4vw; }
+.abc-opening h1,.abc-close h1 { font-size:clamp(2.8rem,5.5vw,5.4rem);line-height:.96; }
+.abc-opening-copy > p { max-width:42ch;margin-block:1rem; }
+.abc-signature { font-family:var(--serif);font-style:italic; }
+.abc-opening-film { width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#10121a; }
+.abc-repertoire { display:grid;grid-template-columns:1fr 1fr;gap:5vw; }
+.abc-repertoire article { border-top:2px solid currentColor;padding-top:1rem; }
+.abc-repertoire h2,.abc-close h2 { font-size:clamp(2rem,4vw,4rem); }
+.abc-repertoire article p,.abc-close p { margin-block:1rem; }
+.abc-close { display:flex;align-items:center;justify-content:space-between;gap:1.5rem; }
+main > .abc-close:first-child { padding-top:clamp(7rem,10vw,10rem); }
+@media(max-width:720px){
+  .abc-opening,.abc-repertoire { grid-template-columns:1fr;gap:1.5rem; }
+  .abc-close { align-items:flex-start;flex-direction:column; }
+  .header-cta { font-size:.72rem; }
+}
