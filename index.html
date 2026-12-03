@@ -82,7 +82,10 @@
     <p class="abc-signature">Indian dance with roots, context and joy.</p>
     <div class="button-row"><a class="button button-yellow" href="contact/#book">Book a performance</a><a class="button button-outline" href="whats-on/">What’s on</a></div>
   </div>
-  <img class="abc-opening-film" src="assets/img/sangam/sangam-company.jpg" alt="" fetchpriority="high">
+  <video class="abc-opening-film" aria-hidden="true" disablepictureinpicture muted loop playsinline preload="metadata" poster="assets/img/gidf/finale-hero.jpg" >
+    <source src="assets/media/hero-loop-phone-cut.mp4" media="(max-width: 720px)" type="video/mp4">
+    <source src="assets/media/hero-loop-desktop-cut.mp4" type="video/mp4">
+  </video>
   <div class="opening-trailer" aria-hidden="true"><div id="sangam-hero-player"></div></div>
   <button type="button" class="opening-toggle" aria-label="Play opening film" hidden></button>
 </section>
@@ -99,64 +102,89 @@
 <section class="company-section company-pair company-ensemble t-yellow" aria-labelledby="ensemble"><div class="ensemble-photo"><img src="assets/img/abc/garba-company-gala2023-backaert.jpg" alt="The company performing Garba together" loading="lazy"></div><div><p class="label">Ghent · Founded in 2017</p><h2 id="ensemble">Meet the <em>company.</em></h2><p>Thirteen dancers rehearse together each week in Ghent. Under artistic director Swapnil Dagliya, the ensemble brings Bollywood, Indian folk and semi-classical dance to stages across Belgium and Europe.</p><a class="button button-dark" href="about/#ensemble">Meet the dancers</a></div></section>
 <section class="abc-close t-blue"><h2>Bring ABC to your stage.</h2><a class="button button-yellow" href="contact/#book">Book a performance</a></section></main>
 <script>
-  const layer = document.querySelector(".opening-trailer");
-  const toggle = document.querySelector(".opening-toggle");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const start = 14;
-  const end = 38;
-  let player;
-  let loopTimer;
-  let wantsPlay = !motion.matches;
-  function showPoster() {
-    clearInterval(loopTimer);
-    layer.classList.remove("is-playing");
+  const openingFilm = document.querySelector(".abc-opening-film");
+  const trailerLayer = document.querySelector(".opening-trailer");
+  let trailerCues = [
+    { from: 4, until: 10, trailerStart: 14 },
+    { from: 21, until: 27, trailerStart: 32 }
+  ];
+  openingFilm.addEventListener("loadedmetadata", () => {
+    if (openingFilm.duration < 11) {
+      trailerCues = [
+        { from: 1.5, until: 4, trailerStart: 14 },
+        { from: 6, until: 8.5, trailerStart: 32 }
+      ];
+    }
+  });
+  let trailer;
+  let ready = false;
+  let activeCue;
+  function syncTrailer() {
+    if (!ready) return;
+    const time = openingFilm.currentTime;
+    const cue = trailerCues.find(part => time >= part.from && time < part.until);
+    if (cue !== activeCue) {
+      trailerLayer.classList.remove("is-playing");
+      activeCue = cue;
+      if (cue) trailer.seekTo(cue.trailerStart + time - cue.from, true);
+    }
+    if (!cue || openingFilm.paused) {
+      if (!cue) trailerLayer.classList.remove("is-playing");
+      trailer.pauseVideo();
+    } else {
+      trailer.playVideo();
+    }
   }
   window.onYouTubeIframeAPIReady = () => {
-    player = new YT.Player("sangam-hero-player", {
+    trailer = new YT.Player("sangam-hero-player", {
       host: "https://www.youtube-nocookie.com",
       videoId: "FagAiXBgyds",
-      playerVars: { start, controls: 0, playsinline: 1, disablekb: 1, rel: 0, origin: location.origin },
+      playerVars: { controls: 0, playsinline: 1, disablekb: 1, rel: 0, origin: location.origin },
       events: {
-        onReady({target}) {
-          target.mute();
-          target.getIframe().tabIndex = -1;
-          toggle.hidden = false;
-          if (wantsPlay) target.playVideo();
+        onReady(event) {
+          event.target.mute();
+          event.target.getIframe().tabIndex = -1;
+          ready = true;
+          syncTrailer();
         },
-        onStateChange({data, target}) {
-          clearInterval(loopTimer);
-          if (data === YT.PlayerState.PLAYING) {
-            if (!wantsPlay) { target.pauseVideo(); return; }
-            layer.classList.add("is-playing");
-            toggle.setAttribute("aria-label", "Pause opening film");
-            loopTimer = setInterval(() => {
-              if (target.getCurrentTime() >= end) target.seekTo(start, true);
-            }, 200);
-          } else if (data === YT.PlayerState.PAUSED) {
-            toggle.setAttribute("aria-label", "Play opening film");
-          } else if (data === YT.PlayerState.ENDED && wantsPlay) {
-            target.seekTo(start, true);
-            target.playVideo();
+        onStateChange(event) {
+          if (event.data === YT.PlayerState.PLAYING && activeCue && !openingFilm.paused) {
+            trailerLayer.classList.add("is-playing");
+          } else if (event.data !== YT.PlayerState.PAUSED || !openingFilm.paused) {
+            trailerLayer.classList.remove("is-playing");
           }
         },
-        onError() { showPoster(); toggle.hidden = true; }
+        onError() { ready = false; trailerLayer.classList.remove("is-playing"); }
       }
     });
   };
-  toggle.addEventListener("click", () => {
-    wantsPlay = player.getPlayerState() !== YT.PlayerState.PLAYING;
-    if (wantsPlay) player.playVideo(); else player.pauseVideo();
-  });
-  motion.addEventListener("change", () => {
-    if (motion.matches) {
-      wantsPlay = false;
-      player?.pauseVideo?.();
-      showPoster();
+  openingFilm.addEventListener("play", () => {
+    if (!document.getElementById("sangam-player-api")) {
+      const api = document.createElement("script");
+      api.id = "sangam-player-api";
+      api.src = "https://www.youtube.com/iframe_api";
+      document.head.append(api);
     }
+    syncTrailer();
   });
-  const api = document.createElement("script");
-  api.src = "https://www.youtube.com/iframe_api";
-  document.head.append(api);
+  openingFilm.addEventListener("pause", syncTrailer);
+  openingFilm.addEventListener("timeupdate", () => {
+    const time = openingFilm.currentTime;
+    if (activeCue !== trailerCues.find(cue => time >= cue.from && time < cue.until)) syncTrailer();
+  });
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+  const toggle = document.querySelector(".opening-toggle");
+  toggle.hidden = false;
+  function playFilm() { openingFilm.play().catch(() => {}); }
+  toggle.addEventListener("click", () => openingFilm.paused ? playFilm() : openingFilm.pause());
+  openingFilm.addEventListener("play", () => toggle.setAttribute("aria-label", "Pause opening film"));
+  openingFilm.addEventListener("pause", () => toggle.setAttribute("aria-label", "Play opening film"));
+  if (!motionPreference.matches) {
+    openingFilm.play().catch(() => {});
+  }
+  motionPreference.addEventListener("change", () => {
+    if (motionPreference.matches) openingFilm.pause();
+  });
 </script>
 
   <footer class="site-footer">
