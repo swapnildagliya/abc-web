@@ -465,3 +465,10 @@ Raataan Lambiyan now uses63–69s of the original Minard Theatre video; Namak us
 
 ### Booking player reliability — 4 November 2026
 The seven approved clips now render into one21.7s silent960px H.264 highlights.mp4 with700ms dissolves, using scripts/prepare-booking-reel.py. The booking page uses native video controls, an explicit play/pause button and readable load/playback fallback. No CSS zoom or timed poster switching. Original clip assets retained as build inputs.
+
+## Homepage hero film (one file per width) — approved 2026-12-08
+
+- `assets/media/abc-hero-desktop.mp4` — 1920×1080, 17.96 s, silent, 7.9 MB. Garba (company reel, 3 s) · Sangam trailer 14–20 s · Desi Girl medley GIDF 2025 at 60 s, cropped to hide the burned-in logo (3 s) · Sangam trailer 32–38 s.
+- `assets/media/abc-hero-phone.mp4` — 1280×720, 9.24 s, same four passages at ~2–2.6 s each.
+- `assets/img/abc-hero-poster.jpg` — first frame of the desktop film.
+- Sources: Sangam = `Sangam 2026/reels/sangam-trailer/final/sangam-trailer-16x9.mp4` (YouTube FagAiXBgyds); Desi Girl = `~/Movies/Bollywood & ABC/ABC Bollywood Dance  Item Song Medley (Desi Girl, Namak, Ghagra)  Gent India Dans Festival 2025.mp4`; Garba = `assets/media/hq/` at commit 2e78abe. Recipe: `ABC/review-plans/2026-12-03-hero-film/build.sh`.
