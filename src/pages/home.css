@@ -25,6 +25,7 @@
 .page-home .abc-opening-copy { z-index:2; }
 .ensemble-photo { overflow:hidden; aspect-ratio:16/10; }
 .company-ensemble .ensemble-photo img { width:100%; height:100%; margin:0; transform:scale(1.05); }
+.company-ensemble .photo-credit .ensemble-photo { margin-bottom:.45rem; }
 @media(max-width:720px){
   .page-home .abc-opening { flex-direction:column; align-items:stretch; gap:0; min-height:0; padding:var(--header-h) 0 0; background:#10121a; }
   .page-home .abc-opening-film { position:relative; inset:auto; order:-1; height:auto; aspect-ratio:16/9; }
