@@ -14,8 +14,6 @@ const def = {
   ogImage: `${SITE}/assets/img/sangam/og.jpg`,
   bodyClass: "page-productions",
   cinematic: true,
-  firstCue: "enter",
-  headerCta: { href: "../contact/#book", label: "Book ABC", glyph: "↗" },
 };
 
 const body = `

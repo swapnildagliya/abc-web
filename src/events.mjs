@@ -70,3 +70,13 @@ export function dateParts(event) {
   if (sm === em) return { big: `${sd}–${ed}`, small: MON[sm - 1] + yr };
   return { big: `${sd} ${MON[sm - 1]}`, small: `– ${ed} ${MON[em - 1]}${yr}` };
 }
+
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+export function longRange(e) {
+  const [sy, sm, sd] = e.start.split("-").map(Number);
+  const [ey, em, ed] = e.end.split("-").map(Number);
+  if (e.start === e.end) return `${sd} ${MONTHS[sm - 1]} ${sy}`;
+  if (sy === ey && sm === em) return `${sd}–${ed} ${MONTHS[sm - 1]} ${sy}`;
+  if (sy === ey) return `${sd} ${MONTHS[sm - 1]} – ${ed} ${MONTHS[em - 1]} ${sy}`;
+  return `${sd} ${MONTHS[sm - 1]} ${sy} – ${ed} ${MONTHS[em - 1]} ${ey}`;
+}

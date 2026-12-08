@@ -22,9 +22,7 @@ const hubDef = {
   themeColor: "#FBC70F",
   ogImage: `${SITE}/assets/img/gidf/finale-hero.jpg`,
   bodyClass: "page-course",
-  firstCue: "watch",
   headerLight: true,
-  headerCta: { href: "../learn/", label: "Start dancing", glyph: "↗" },
   schemas: [COURSE_SCHEMA],
 };
 
@@ -46,7 +44,7 @@ const hubBody = `
         <h1 id="page-title"><span class="mask-line"><span>Learn to dance</span></span><span class="mask-line"><span><em class="solo">Bollywood.</em></span></span></h1>
         <p class="inner-hero-lead fx">Ten useful steps, taught with context and enough freedom to make them your own. No mirror wall, no audience, no perfect feet required.</p>
         <div class="button-row fx">
-          <a class="button button-dark" href="#lessons">Start lesson one <span>↓</span></a>
+          <a class="button button-dark" href="lesson-1-step-touch/">Start lesson one <span>↓</span></a>
           <a class="button button-outline" href="../learn/">See Ghent classes <span>↗</span></a>
         </div>
       </div>
@@ -123,9 +121,7 @@ function lessonPage(lesson) {
     themeColor: "#FBC70F",
     ogImage: `${SITE}/assets/img/gidf/finale-hero.jpg`,
     bodyClass: "page-course page-lesson",
-    firstCue: "watch",
     headerLight: true,
-    headerCta: { href: "../../learn/", label: "Start dancing", glyph: "↗" },
     schemas: [JSON.stringify([
       {
         "@context": "https://schema.org", "@type": "VideoObject",

@@ -16,7 +16,7 @@ for (const name of pageModules) {
   for (const out of outputs) {
     const target = join(ROOT, out.path);
     mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, out.html);
+    writeFileSync(target, out.html.replace(/^[ \t]+$/gm, "")); // no whitespace-only lines
     written++;
   }
 }

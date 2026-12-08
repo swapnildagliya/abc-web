@@ -1,4 +1,4 @@
-import { page, SITE, routeBar, marquee } from "../shell.mjs";
+import { page, SITE, routeBar } from "../shell.mjs";
 import { enquiryForm, BOOKING_FIELDS, FALLBACK_URL } from "../forms.mjs";
 
 const FAQ_SCHEMA = JSON.stringify({
@@ -21,8 +21,6 @@ const def = {
   ogImage: `${SITE}/assets/img/cutouts/tera-taali.png`,
   bodyClass: "page-contact",
   cinematic: true,
-  firstCue: "hello",
-  headerCta: { href: "#start", label: "Start here", glyph: "↓" },
   schemas: [FAQ_SCHEMA],
 };
 
@@ -48,7 +46,7 @@ const body = `
       </div>
     </section>
     ${routeBar("../", "contact/")}
-    ${marquee(["Date", "City", "Audience", "Idea", "Let’s move"], { className: "t-yellow", speed: "22s" })}
+
 
     <section class="scene-pad t-bone form-scene" id="book" data-scene data-cue="invite us">
       <p class="label fx">01 · Booking</p>
@@ -90,34 +88,9 @@ const body = `
          workshops and choreography commissions are hired from Swapnil personally at
          https://swapnil.dance/workshops/ — see option 02 above. -->
 
-    <section class="perf-break t-night spot" data-scene data-stage data-cue="start with hello">
-      <div>
-        <p class="break-kicker fx">Start with hello</p>
-        <h2 class="fx">Rough ideas<em class="solo"> welcome. Really.</em></h2>
-      </div>
-      <div class="break-side">
-        <p class="script-note fx">provisional dates welcome.</p>
-        <img class="break-mark fx" src="../assets/img/abc-mark-clean.png" alt="" loading="lazy" decoding="async" width="1351" height="1026">
-      </div>
-    </section>
 
-    <section class="scene-pad t-blue" data-scene data-cue="what happens next">
-      <p class="label fx" style="color:var(--yellow)">What happens next</p>
-      <div class="intro">
-        <h2 class="fx">A useful reply,<br><em class="solo">not a sales script.</em></h2>
-        <div class="intro-copy fx">
-          <p>For bookings, we first check the date, travel and practical shape of the event. Then we discuss the format, company size and preparation the venue needs.</p>
-          <p>For workshops or private coaching, we point you to Swapnil directly. Class and festival questions go to Shoonya Dance Centre through its contact form.</p>
-          <p class="editorial-line">Clear details lead to a better idea.</p>
-        </div>
-      </div>
-      <div class="stat-row fx">
-        <div><b>3</b><span>Working days to reply</span></div>
-        <div><b>Ghent</b><span>Home base</span></div>
-        <div><b>Europe</b><span>Where the company travels</span></div>
-        <div><b>One</b><span>Form on this page</span></div>
-      </div>
-    </section>
+
+
 
     <section class="scene-pad t-bone" data-scene data-cue="home base">
       <p class="label fx">Home base</p>
@@ -159,8 +132,6 @@ const thanksDef = {
   noindex: true,
   cinematic: false,
   rail: false,
-  firstCue: "thank you",
-  headerCta: { href: "../../whats-on/", label: "What's on", glyph: "→" },
   schemas: [],
 };
 

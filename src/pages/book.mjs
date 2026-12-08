@@ -1,32 +1,7 @@
-import { page, SITE, routeBar, marquee } from "../shell.mjs";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { eventSets, dateParts, BUILD_TODAY } from "../events.mjs";
+import { page, SITE, routeBar } from "../shell.mjs";
 
-/* "Next on stage" was a hand-written list. On 8 September 2026 it was still
-   offering 23 July and 8 August as things to come see — a booker's first
-   impression of whether this company keeps its own house in order. It now
-   derives from the same events.json and the same date logic as the agenda, so
-   a date can only appear here while it is genuinely ahead. */
-const rawEvents = JSON.parse(readFileSync(fileURLToPath(new URL("../data/events.json", import.meta.url)), "utf8"));
-// Only things a booker can come and WATCH. A starter series and an open day are
-// upcoming, but sending a programmer to a beginners class is not evidence of
-// what this company puts on a stage.
-const nextOnStage = eventSets(rawEvents.events).upcoming.filter(e => e.kind === "performance").slice(0, 3);
-// GIDF is organised by ABC, so its next edition is a place to see the company too.
-// Not in events.json (same as the homepage gidfCard), so the row is written here
-// and drops out at build time once the festival has ended.
-const gidfRow = BUILD_TODAY <= "2027-05-09"
-  ? `<a class="fx" href="https://gidf.abcdans.com/" data-preview="../assets/img/gidf/edition-five-2027.jpg"><small>7–9 MAY</small><span><strong>Gent India Dans Festival</strong><em>Ghent · Edition Five · organised by ABC</em></span><b>↗</b></a>`
-  : "";
-
-const stageRow = (e) => {
-  const { big, small } = dateParts(e);
-  const img = e.image ? ` data-preview="../${e.image.src}"` : "";
-  const where = e.blurb ? `${e.city} · ${e.blurb}` : e.city;
-  const title = e.title.split("—")[0].replace(/\s*\d{4}\s*$/, "").trim();
-  return `<a class="fx" href="../whats-on/#${e.id}"${img}><small>${big} ${small}</small><span><strong>${title}</strong><em>${where}</em></span><b>↗</b></a>`;
-};
+/* The "Next on stage" list was removed from Book in the performance-led redesign;
+   the next dates now live in the homepage strip and on What's on. */
 
 const FAQ_SCHEMA = JSON.stringify({
   "@context": "https://schema.org", "@type": "FAQPage",
@@ -47,8 +22,6 @@ const def = {
   ogImage: `${SITE}/assets/img/gidf/finale-hero.jpg`,
   bodyClass: "page-book",
   cinematic: true,
-  firstCue: "enter",
-  headerCta: { href: "../contact/#book", label: "Book ABC", glyph: "↗" },
   schemas: [FAQ_SCHEMA],
 };
 
@@ -75,41 +48,8 @@ const body = `
       </div>
     </section>
     ${routeBar("../", "book/")}
-    ${marquee(["Performance", "Productions", "Weddings", "Theatre", "Festivals", "A full dance floor"], { className: "t-yellow", speed: "26s" })}
 
-    <section class="scene-pad t-paper" id="offers" data-scene data-cue="the formats">
-      <p class="label fx">The performance dossier</p>
-      <div class="intro">
-        <h2 class="fx">Shaped to<br><em class="solo">your event.</em></h2>
-        <div class="intro-copy fx">
-          <p>ABC is a Ghent-based Indian dance company led by Swapnil Dagliya. Since 2017, we have performed more than 40 shows across Belgium and Europe.</p>
-          <p>Every booking is shaped around the event: its audience, scale, timing and reason for gathering. Costumes, music and repertoire are curated rather than dropped in as a standard package.</p>
-          <p class="editorial-line">Tell us how you want the moment to feel.</p>
-        </div>
-      </div>
-      <div class="stat-row fx" aria-label="ABC in numbers">
-        <div><b>40+</b><span>Stages and events</span></div>
-        <div><b>5</b><span>Dance languages in one company</span></div>
-        <div><b>2017</b><span>On stage since</span></div>
-      </div>
-      <div class="abk fx" id="services" aria-labelledby="abkTitle">
-        <h3 class="abk-title" id="abkTitle">Book ABC</h3>
-        <ul class="abk-formats">
-          <li id="performances"><b>Stage shows</b><span>Solo, group (up to 12 dancers) or a full programme.</span></li>
-          <li><b>Weddings &amp; private events</b><span>Repertoire, costumes and music chosen for the moment.</span></li>
-          <li><b>Productions</b><span>Evening-length shows, original to ABC.</span></li>
-          <li><b>Crowd-led dance</b><span>Indian folk dances (Garba, Bhangra and more) for festivals, squares and events.</span></li>
-        </ul>
-        <dl class="abk-facts">
-          <div><dt>Fee</dt><dd>On request (format, travel, dancer count).</dd></div>
-          <div><dt>You provide</dt><dd>Sound system with playback; proper green room; safe stage with dance mats, sized to the format. We bring the music and confirm stage size per booking.</dd></div>
-        </dl>
-        <p class="abk-cta"><a class="button button-dark" href="../contact/#book">Ask for a date <span>→</span></a></p>
-      </div>
-    </section>
 
-    <!-- Company-only continuous glimpses; original clips and provenance:
-         scripts/prepare-booking-glimpses.py. Uses the existing reel runtime. -->
     <section class="scene-pad t-night showcase" id="watch" data-scene data-cue="watch">
       <div class="intro">
         <div><p class="label fx" style="color:var(--yellow)">ABC on stage</p>
@@ -142,6 +82,40 @@ const body = `
         <a class="button button-outline" href="https://www.youtube.com/watch?v=2efQqxnI8s0" target="_blank" rel="noopener">Watch The Four Loves trailer <span>↗</span></a>
       </div>
     </section>
+<section class="scene-pad t-paper" id="offers" data-scene data-cue="the formats">
+      <p class="label fx">The performance dossier</p>
+      <div class="intro">
+        <h2 class="fx">Shaped to<br><em class="solo">your event.</em></h2>
+        <div class="intro-copy fx">
+          <p>ABC is a Ghent-based Indian dance company led by Swapnil Dagliya. Since 2017, we have performed more than 40 shows across Belgium and Europe.</p>
+          <p>Every booking is shaped around the event: its audience, scale, timing and reason for gathering. Costumes, music and repertoire are curated rather than dropped in as a standard package.</p>
+          <p class="editorial-line">Tell us how you want the moment to feel.</p>
+        </div>
+      </div>
+      <div class="stat-row fx" aria-label="ABC in numbers">
+        <div><b>40+</b><span>Stages and events</span></div>
+        <div><b>5</b><span>Dance languages in one company</span></div>
+        <div><b>2017</b><span>On stage since</span></div>
+      </div>
+      <div class="abk fx" id="services" aria-labelledby="abkTitle">
+        <h3 class="abk-title" id="abkTitle">Book ABC</h3>
+        <ul class="abk-formats">
+          <li id="performances"><b>Stage shows</b><span>Solo, group (up to 12 dancers) or a full programme.</span></li>
+          <li><b>Weddings &amp; private events</b><span>Repertoire, costumes and music chosen for the moment.</span></li>
+          <li><b>Productions</b><span>Evening-length shows, original to ABC.</span></li>
+          <li><b>Crowd-led dance</b><span>Indian folk dances (Garba, Bhangra and more) for festivals, squares and events.</span></li>
+        </ul>
+        <dl class="abk-facts">
+          <div><dt>Fee</dt><dd>On request (format, travel, dancer count).</dd></div>
+          <div><dt>You provide</dt><dd>Sound system with playback; proper green room; safe stage with dance mats, sized to the format. We bring the music and confirm stage size per booking.</dd></div>
+        </dl>
+        <p class="abk-cta"><a class="button button-dark" href="../contact/#book">Ask for a date <span>→</span></a></p>
+      </div>
+    </section>
+
+    <!-- Company-only continuous glimpses; original clips and provenance:
+         scripts/prepare-booking-glimpses.py. Uses the existing reel runtime. -->
+
 
     <section class="scene-pad t-night media-led spot" id="productions" data-scene data-stage data-cue="original work">
       <div style="display:grid; gap:1rem; align-self:start">
@@ -165,58 +139,14 @@ const body = `
       </div>
     </section>
 
-    <section class="perf-break t-night-2 spot" data-scene data-stage data-cue="stage direction">
-      <div>
-        <p class="break-kicker fx">Stage direction 01</p>
-        <h2 class="fx">We bring costumes.<em class="solo">You bring a floor.</em></h2>
-      </div>
-      <div class="break-side">
-        <p class="script-note fx">not background entertainment.</p>
-        <img class="break-mark fx" src="../assets/img/abc-mark-clean.png" alt="" loading="lazy" decoding="async" width="1351" height="1026">
-      </div>
-    </section>
 
-    <section class="scene-pad t-bone" data-scene data-cue="see it live">
-      <p class="label fx" style="color:var(--yellow)">Next on stage</p>
-      <div class="intro">
-        <h2 class="fx">Come see<br><em class="solo">the real thing.</em></h2>
-        <div class="intro-copy fx"><p>See ABC live before bringing us to your event.${nextOnStage.length > 1
-          ? " These public dates show the range—from city festivals to original stage work."
-          : nextOnStage.length === 1
-          ? " Our own production is the next one you can buy a seat for; festival and city dates are announced as they are confirmed."
-          : " Next up is Gent India Dans Festival, which ABC organises; city dates are announced as they are confirmed."}</p></div>
-      </div>
-      <div class="act-list">
-        ${[...nextOnStage.map(stageRow), gidfRow].filter(Boolean).join("\n        ")}
-      </div>
-    </section>
+
+
 
     <!-- THE RECORD · one list, not two. Recent years open, because named
          clients and venues are the proof a booker checks; the archive stays
          folded. The old road book was a partial copy of this list. -->
-    <section class="scene-pad t-bone" id="record" data-scene data-cue="the record">
-      <p class="label fx">On stage since 2017</p>
-      <div class="intro">
-        <h2 class="fx">Nine years<br><em class="solo">on the road.</em></h2>
-        <div class="intro-copy fx"><p>Theatres, city squares, cultural festivals, company stages and television—from Ghent to Brussels, Bruges, Kortrijk, Liège, Maastricht and Luxembourg.</p><p>Company performances unless marked: two entries are a Shoonya Dance Centre production and a solo by Swapnil Dagliya.</p></div>
-      </div>
-      <div class="prose record-list fx" id="stage-history-full">
-        <h3>2026</h3><ul><li>Sangam premiere – Shoonya Theatre, Ghent November</li><li>Benenwerk – Bruges August</li><li>Gent India Dans Festival – Ghent May</li></ul>
-        <h3>2025</h3><ul><li>Diwali Celebration – Luxembourg, Indian Association Luxembourg November</li><li>Shoonya Indian Night – Gentse Feesten, Ghent July</li><li>Performance at Iyengar Yoga Event – Maastricht May</li><li>Gent India Dans Festival – Ghent April</li></ul>
-        <h3>2024</h3><ul><li>Diwali Celebration – Ghent, ICCR November</li><li>Diwali Celebration – Luxembourg, Indian Association Luxembourg October</li><li>Shoonya Indian Night – Gentse Feesten, with Trefpunt July</li><li>"Jump" – Production by Shoonya Dance Centre at NTGent June <small>(Shoonya production)</small></li><li>Entertainment at Ink-Town Tattoo Convention – Kortrijk, with Strange People Brand May</li><li>Gent India Dans Festival – Ghent April</li><li>"The Four Loves" – A full-length Indian dance production by ABC, Ghent March</li><li>Indian Dance Performance – Leylet Raqs Bellydance Festival, Ghent February</li></ul>
-        <h3>2023</h3><ul><li>Bollywood Show – McKinsey Event, Brussels, concept by Strange People December</li><li>Indian Dance Showcase – Liège, organised by Indian Dance Lab October</li><li>Indian Food Festival – Brussels, organised by Indian Confluence Belgium August</li><li>Performance at Dansen in het Park – Ghent August</li><li>The Four Loves (Excerpts) – Gent India Dans Festival May</li><li>Solo Performance by Swapnil Dagliya – Shimmy for Animals, Brussels March <small>(Swapnil solo)</small></li></ul>
-      </div>
-      <div class="folds fx" style="margin-top:1.4rem">
-        <details><summary>Archive 2017–2022</summary><div class="fold-body prose">
-          <h4>2022</h4><ul><li>Shoonya Bollywood Nights December</li><li>Glimpse of India – Indian Festival, Gent August</li><li>Dansen in het Park – Ghent August</li><li>Gentse Feesten – Bollywood Showcase July</li><li>Minard Theatre – Ghent June</li><li>Shoonya Day – Bollywood Performance February</li></ul>
-          <h4>2021</h4><ul><li>Navratri Celebration – Garba Performance, Ghent October</li><li>Belgium's Got Talent – Bhangra Fusion Performance September</li><li>Dansen in het Park – Ghent August</li></ul>
-          <h4>2020</h4><ul><li>Online Performance – Bolly-Belly Party June</li></ul>
-          <h4>2019</h4><ul><li>Indian Festival – Ghent October</li><li>Minard Theatre – Ghent September</li><li>Boombal Festival August</li><li>Dansen in 't Park – Ghent August</li><li>Gentse Feesten – Performances July</li><li>Cultuurcentrum De Factorij – Workshop and Performance June</li></ul>
-          <h4>2018</h4><ul><li>Dhoom Taana – In-Studio Performance November</li><li>Featured in "Dans met Hanne" on Canvas TV – Top 10 Dance Companies August</li><li>Gentse Feesten – Performances July</li></ul>
-          <h4>2017</h4><ul><li>Gentse Feesten – Performances July</li><li>Performance for Chautara vzw – Ghent</li></ul>
-        </div></details>
-      </div>
-    </section>
+
 
     <section class="scene-pad t-paper" data-scene data-cue="good questions">
       <p class="label fx">Common questions</p>

@@ -27,9 +27,7 @@ const def = {
   themeColor: "#10121A",
   ogImage: `${SITE}/assets/img/gidf/finale-hero.jpg`,
   bodyClass: "page-legal",
-  firstCue: "privacy",
   headerLight: true,
-  headerCta: { href: "../contact/", label: "Contact", glyph: "↗" },
 };
 
 const list = (items) => `<ul class="legal-fields">${items.map(i => `<li>${i}</li>`).join("")}</ul>`;

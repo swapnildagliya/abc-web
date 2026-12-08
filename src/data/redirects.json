@@ -377,16 +377,16 @@
   },
   {
     "route": "classes",
-    "target": "../learn/#classes",
-    "canonical": "https://abcdans.com/learn/#classes",
+    "target": "../learn/",
+    "canonical": "https://abcdans.com/learn/",
     "title": "Indian Dance Classes Belgium | Bollywood &amp; Garba in Ghent",
     "desc": "This ABC page now lives in Classes and learning.",
     "dest": "Classes and learning"
   },
   {
     "route": "discover-indian-dance",
-    "target": "../learn/#online",
-    "canonical": "https://abcdans.com/learn/#online",
+    "target": "../learn/",
+    "canonical": "https://abcdans.com/learn/",
     "title": "Private Online Indian Dance Classes | Bollywood, Folk &amp; More in Europe",
     "desc": "This ABC page now lives in Classes and learning.",
     "dest": "Classes and learning"
@@ -529,8 +529,8 @@
   },
   {
     "route": "learn-garba-europe",
-    "target": "../learn/#garba-europe",
-    "canonical": "https://abcdans.com/learn/#garba-europe",
+    "target": "../learn/",
+    "canonical": "https://abcdans.com/learn/",
     "title": "Learn Garba in Europe | Authentic Workshops by Swapnil Dagliya",
     "desc": "This ABC page now lives in Classes and learning.",
     "dest": "Classes and learning"

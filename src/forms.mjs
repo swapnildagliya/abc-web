@@ -35,7 +35,7 @@ function field(f, formId) {
   if (f.type === "select") {
     control = `<select id="${id}" name="${esc(f.name)}"${req}>
             <option value="">${esc(f.placeholder || "Select an option")}</option>
-            ${f.options.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("\n            ")}
+            ${f.options.map((o, i) => { const v = typeof o === "string" ? { value: o, label: o } : o; return `${v.inline && i ? "" : i ? "\n            " : ""}<option value="${esc(v.value)}">${esc(v.label)}</option>`; }).join("")}
           </select>`;
   } else if (f.type === "textarea") {
     control = `<textarea id="${id}" name="${esc(f.name)}" rows="${f.rows || 5}"${req} placeholder="${esc(f.placeholder || "")}"></textarea>`;
@@ -96,9 +96,9 @@ export const BOOKING_FIELDS = [
   { name: "Phone", label: "Phone", type: "tel", autocomplete: "tel", hint: "Optional. Include the country code if you would rather we called." },
   { name: "Booking type", label: "What are you booking?", type: "select", required: true,
     options: ["Performance", "Wedding or private event", "Something else"] },
-  { name: "Preferred date", label: "Preferred date", type: "date", required: true },
+  { name: "Preferred date", label: "Preferred date (if known)", type: "date" },
   { name: "Date status", label: "Is this date confirmed?", type: "select", required: true,
-    options: ["Confirmed", "Provisional"] },
+    options: ["Confirmed", "Provisional", { value: "Undecided", label: "Date undecided", inline: true }] },
   { name: "Number of sets", label: "Number of performances / sets", type: "number", required: true, min: 1, step: 1 },
   { name: "Duration per set", label: "Duration per performance / set (minutes)", type: "number", required: true, min: 1, step: 1 },
   { name: "Preferred number of dancers", label: "Preferred number of dancers", type: "select", required: true,

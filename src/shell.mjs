@@ -57,76 +57,48 @@ export function head(page, rel) {
   <meta name="twitter:description" content="${esc(page.desc)}">
   <meta name="twitter:image" content="${page.ogImage}">
 ${schemas.map(s => `  <script type="application/ld+json" data-publish-schema>${s}</script>`).join("\n")}
-  <!-- publish-meta:end -->
+  <!-- publish-meta:end -->${page.headExtra ? `\n${page.headExtra}` : ""}
 </head>`;
 }
 
+/* Redesign navigation: four doors. Classes belong to Shoonya (see learn/),
+   the festival lives on its own site (footer link), contact is the CTA. */
+export const NAV = [["book/", "Performances"], ["productions/", "Productions"], ["whats-on/", "What’s on"], ["about/", "About"]];
+
 export function header(page, rel) {
-  const cta = page.headerCta || { href: `${rel}contact/#book`, label: "Book ABC", glyph: "↗" };
+  const cta = { href: `${rel}contact/#book`, label: "Book a performance", glyph: "↗" };
   return `
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><i></i></div>
-${page.curtain ? `  <div class="curtain" role="presentation" aria-hidden="true">
-    <img src="${rel}assets/img/abc-mark-clean.png" alt="" width="1351" height="1026">
-    <small>A Bollywood Company</small>
-    <button class="curtain-skip" type="button">Skip intro</button>
-  </div>
-` : ""}
+${page.preHeader || ""}
 
   <header class="site-header${page.headerLight ? " header-light" : ""}" data-header>
     <a class="brand" href="${rel === "" ? "#top" : rel}" aria-label="ABC a bollywood company, home">
       <span class="brand-mark"><img src="${rel}assets/img/abc-mark-clean.png" alt="" width="1351" height="1026"></span>
       <span class="brand-name">A Bollywood Company<small>Ghent · Belgium</small></span>
     </a>
-    <nav class="header-nav" aria-label="Primary">
-      ${[
-        ["book/", "Performances"], ["productions/", "Productions"], ["learn/", "Classes"], ["whats-on/", "What’s on"],
-        ["festival/", "Festival"], ["about/", "About"], ["contact/", "Contact"],
-      ].map(([href, label]) => `<a href="${href === 'festival/' ? GIDF : rel + href}"${page.nav === href ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
-    </nav>
+    <nav class="header-nav" aria-label="Primary">${NAV.map(([href, label]) => `<a href="${rel}${href}"${page.nav === href ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
     <div class="header-actions">
       <a class="header-cta" href="${cta.href}">${cta.label} <span>${cta.glyph}</span></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span>Menu</span><i></i></button>
     </div>
   </header>
 
-  <nav class="site-menu" id="site-menu" aria-hidden="true">
-    <div class="menu-intro menu-step">
-      <p class="label">Choose where to enter</p>
-      <p>Six doors into one live company. Every one of them leads to the dance floor.</p>
-    </div>
-    <ol>
-      ${[
-        ["book/", "Performances", "Book the company"],
-        ["productions/", "Productions", "Sangam · The Four Loves"],
-        ["learn/", "Classes", "Start, return, go deeper"],
-        ["whats-on/", "What’s on", "Ghent, Belgium and beyond"],
-        ["festival/", "The festival", "GIDF · Edition Five"],
-        ["about/", "About ABC", "The company and its story"],
-      ].map(([href, word, sub], i) => {
-        const current = page.nav === href ? ' aria-current="page"' : "";
-        return `<li class="menu-step"><a href="${href === 'festival/' ? GIDF : rel + href}"${current}><small>0${i + 1}</small><span class="menu-word">${word}</span><em>${sub}</em></a></li>`;
-      }).join("\n      ")}
-    </ol>
-    <a class="menu-contact menu-step" href="${rel}contact/"${page.nav === "contact/" ? ' aria-current="page"' : ""}>Tell us what you’re planning →</a>
-  </nav>`;
+  <nav class="site-menu" id="site-menu" aria-label="Menu" aria-hidden="true"><ol>${NAV.map(([href, label]) => `<li class="menu-step"><a href="${rel}${href}"${page.nav === href ? ' aria-current="page"' : ""}><span class="menu-word">${label}</span></a></li>`).join("")}</ol><a class="menu-contact" href="${rel}contact/#book">Book a performance →</a></nav>`;
 }
 
-export function footer(rel) {
-  const ribbon = `<span>Indian dance</span><i>✦</i><span>with roots</span><i>●</i><span>context</span><i>✦</i><span>and joy</span><i>↗</i><span>Ghent → Europe</span><i>✦</i>`;
+export function footer(rel, tag = true) {
   return `
   <footer class="site-footer">
-    <div class="footer-marquee marquee" data-marquee aria-hidden="true" style="--marquee-t:34s">
-      <div class="marquee-track"><div class="marquee-set">${ribbon}</div><div class="marquee-set">${ribbon}</div></div>
-    </div>
+
     <div class="footer-grid">
       <div>
         <a class="footer-brand" href="${rel === "" ? "#top" : rel}" aria-label="ABC a bollywood company, back to top">
           <img src="${rel}assets/img/abc-mark-clean.png" alt="" width="1351" height="1026">
           <span class="brand-name">A Bollywood Company<small>Ghent · Belgium</small></span>
         </a>
-        <p class="footer-tag">Indian dance with roots, context and joy.</p>
+        ${tag ? `<p class="footer-tag">Indian dance with roots, context and joy.</p>` : ""}
       </div>
       <nav aria-label="Explore"><span>Explore</span><a href="${rel}book/">Performances</a><a href="${rel}productions/">Productions</a><a href="${rel}learn/">Classes</a><a href="${rel}whats-on/">What’s on</a><a href="${GIDF}">Festival</a></nav>
       <nav aria-label="Company"><span>Company</span><a href="${rel}about/">About ABC</a><a href="${rel}contact/">Contact</a><a href="${rel}contact/#refunds">Refund policy</a><a href="${rel}privacy/">Privacy</a></nav>
@@ -158,8 +130,8 @@ export function page(def, body) {
 <body class="${def.bodyClass || ""}">
 ${header(def, rel)}
 
-  <main id="main">
-${def.rail !== false ? `  <aside class="act-rail" aria-hidden="true"><small>ABC · a live company</small><strong data-current-cue>${def.firstCue || "overture"}</strong></aside>\n` : ""}${body}
-  </main>
-${footer(rel)}`;
+${def.bare ? `  <main id="main">${body}</main>${def.afterMain ? `\n${def.afterMain}` : ""}` : `  <main id="main">
+${def.rail !== false ? "\n" : ""}${body}
+  </main>`}
+${footer(rel, !def.noFooterTag)}`;
 }

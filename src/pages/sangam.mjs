@@ -82,15 +82,13 @@ const CREDITS = [
 
 const def = {
   depth: 1,
-  nav: "whats-on/",
+  nav: null,
   title: "SANGAM — an Indian dance production, 7 & 8 November 2026 | ABC",
   desc: "A village without water, and a child who belongs to no one. Seventy minutes of dance plus a 20-minute interval, 7 and 8 November 2026 at Shoonya Theatre, Ghent. Tickets €20.",
   canonical: `${SITE}/sangam/`,
   themeColor: "#10121A",
   ogImage: `${SITE}/assets/img/sangam/og.jpg`,
   bodyClass: "page-sangam",
-  firstCue: "the river",
-  headerCta: { href: "../whats-on/", label: "What's on", glyph: "→" }, // SANGAM sold out 2026-11-07
   schemas: [EVENT_SCHEMA],
 };
 
@@ -190,7 +188,7 @@ const body = `
         ${fact("The bar", "Opens 30 minutes before each performance — come early, have a drink, find your seat")}
       </div>
       <p class="script-note fx" style="margin-top:1.2rem">both performances start sharp.</p>
-      <p class="fx" style="margin-top:1.2rem; max-width:40em">Both performances are sold out.</p>
+      <p class="fx" style="margin-top:1.2rem; max-width:40em">Both November 2026 premiere performances sold out.</p>
     </section>
 
     <section class="scene-pad t-bone" id="company" data-scene data-cue="the company">

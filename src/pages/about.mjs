@@ -1,4 +1,4 @@
-import { page, SITE, routeBar, marquee } from "../shell.mjs";
+import { page, SITE, routeBar } from "../shell.mjs";
 
 const def = {
   depth: 1,
@@ -10,9 +10,7 @@ const def = {
   ogImage: `${SITE}/assets/img/gidf/tera-taali-gidf-2023.jpg`,
   bodyClass: "page-about",
   cinematic: true,
-  firstCue: "roots",
   headerLight: true,
-  headerCta: { href: "../contact/#book", label: "Book ABC", glyph: "↗" },
 };
 
 // Swapnil opens as founder; the company follows in documented joining order.
@@ -56,7 +54,7 @@ const body = `
       </div>
     </section>
     ${routeBar("../", "about/")}
-    ${marquee(["Joyful", "Kinetic", "Rooted", "Ghent", "Across Europe"], { className: "t-blue", speed: "24s" })}
+
 
     <section class="scene-pad t-paper" id="company" data-scene data-cue="on purpose">
       <p class="label fx">This is ABC</p>
@@ -86,16 +84,7 @@ const body = `
       </ul>
     </section>
 
-    <section class="perf-break t-night-2 spot" data-scene data-stage data-cue="still becoming">
-      <div>
-        <p class="break-kicker fx">Built here · moving everywhere</p>
-        <h2 class="fx">Founded 2017.<em class="solo">Still rehearsing.</em></h2>
-      </div>
-      <div class="break-side">
-        <p class="script-note fx">still becoming.</p>
-        <img class="break-mark fx" src="../assets/img/abc-mark-clean.png" alt="" loading="lazy" decoding="async" width="1351" height="1026">
-      </div>
-    </section>
+
 
     <section class="scene-pad t-bone media-led" id="story" data-scene data-scrub data-cue="the founder">
       <div class="contain" style="align-self:end">

@@ -100,16 +100,21 @@ for (const p of pages) {
 /* ---------- whats-on specifics ---------- */
 const whatsOn = readFileSync(join(ROOT, "whats-on/index.html"), "utf8");
 const codexEvents = JSON.parse(readFileSync(join(ROOT, "src/data/events.json"), "utf8"));
-check("every event has a detail", (whatsOn.match(/class="event-detail"/g) || []).length === codexEvents.events.length);
+// Redesign: /whats-on/ is the past archive plus any upcoming PUBLIC ABC PERFORMANCE; other upcoming events (GIDF, Shoonya series) are not listed there.
+const listedOnWhatsOn = ev => ev.status === "past" || ev.kind === "performance";
+check("every listed event has a detail", (whatsOn.match(/class="event-detail"/g) || []).length === eventSets(codexEvents.events).events.filter(listedOnWhatsOn).length);
 // Counts are DERIVED, not frozen: a hardcoded "7 upcoming" silently becomes a
 // lie the morning after an event ends, which is exactly how three finished
 // events stayed on the agenda. Compare the page against the same date logic
 // the build uses instead.
 const sets = eventSets(codexEvents.events);
-check(`${sets.upcoming.length} upcoming (as of ${BUILD_TODAY})`, (whatsOn.match(/data-status="upcoming"/g) || []).length === sets.upcoming.length);
+// Redesign: only upcoming performances are listed on /whats-on/ (none ahead as of 2026-12-08).
+const upcomingPerformances = sets.upcoming.filter(e => e.kind === "performance");
+check(`${upcomingPerformances.length} upcoming performances listed (as of ${BUILD_TODAY})`, (whatsOn.match(/data-status="upcoming"/g) || []).length === upcomingPerformances.length);
 check(`${sets.past.length} past (as of ${BUILD_TODAY})`, (whatsOn.match(/data-status="past"/g) || []).length === sets.past.length);
 check("no finished event is still labelled upcoming", sets.upcoming.every(e => e.end >= BUILD_TODAY));
-for (const e of codexEvents.events) check(`event anchor #${e.id}`, whatsOn.includes(`id="${e.id}"`));
+// Redesign: anchors exist for every listed event (past archive + upcoming performances).
+for (const e of sets.events.filter(listedOnWhatsOn)) check(`event anchor #${e.id}`, whatsOn.includes(`id="${e.id}"`));
 check("Event schemas match the upcoming set", (whatsOn.match(/"@type":"Event"/g) || []).length === currentEventSchemas(codexEvents.schemas).length);
 check("ics links present", (whatsOn.match(/abc-calendar\/[a-z0-9-]+\.ics/g) || []).length >= 40);
 check("Kathak stays North Indian", !/South India.?s Kathak/i.test(whatsOn));
@@ -126,7 +131,8 @@ check("every agenda photo belongs to an upcoming event",
   usedEventPhotos.every(f => sets.upcoming.some(e => e.image && e.image.src.endsWith(f))));
 check("past never labelled upcoming", !/data-status="past"[^>]*data-status="upcoming"/.test(whatsOn));
 const homeDated = readFileSync(join(ROOT, "index.html"), "utf8");
-const homeAgenda = homeDated.slice(homeDated.indexOf('id="events"'), homeDated.indexOf('id="company"'));
+// Redesign: the dated block on the homepage is the next-strip (was the poster-card agenda).
+const homeAgenda = homeDated.slice(homeDated.indexOf('class="next-strip'), homeDated.indexOf('aria-labelledby="recent"'));
 const expectedSpotlight = sets.upcoming.find(event => event.id === "sangam-2026")
   || sets.upcoming.find(event => event.kind === "performance")
   || sets.upcoming[0];
@@ -138,40 +144,35 @@ check("homepage promotes a current ABC date", firstHomeEvent === expectedSpotlig
     !!sets.upcoming.find(event => event.id === "gent-india-dans-festival-2027") &&
     homeAgenda.includes('href="https://gidf.abcdans.com/"')), firstHomeEvent);
 if (sets.upcoming.some(event => event.id === "sangam-2026")) {
-  check("homepage hero links directly to SANGAM", /href="sangam\/">Discover SANGAM/.test(homeDated));
-  check("What's On spotlights SANGAM", whatsOn.includes('id="spotlight-sangam-2026"'));
+  // Redesign: no hero "Discover SANGAM" button or agenda spotlight; the strip links to /sangam/ and /whats-on/ lists the entry.
+  check("homepage next-strip links directly to SANGAM", homeAgenda.includes('href="sangam/"'));
+  check("What's On lists SANGAM", whatsOn.includes('id="sangam-2026"'));
 }
 
-// /book/ invites a booker to "come see the real thing". On 2026-09-08 it was
-// still naming 23 July and 8 August. Every date it offers must be ahead, and
-// must be something you can watch — not a beginners class.
-const bookPage = readFileSync(join(ROOT, "book/index.html"), "utf8");
-const stage = bookPage.slice(bookPage.indexOf("Next on stage"), bookPage.indexOf("Selected road book"));
-const offered = [...stage.matchAll(/href="\.\.\/whats-on\/#([a-z0-9-]+)"/g)].map(m => m[1]);
-for (const id of offered) {
-  const e = sets.events.find(x => x.id === id);
-  check(`"Next on stage" offers ${id}, which is still ahead`, !!e && e.status === "upcoming", e && e.end);
-  check(`"Next on stage" offers ${id} as something to watch`, !!e && e.kind === "performance", e && (e.kind || "unclassified"));
+// Redesign: the "Next on stage" list left /book/; the homepage strip carries it.
+// Label "Next on stage" is only allowed while a public ABC performance is ahead;
+// otherwise the strip says "Coming up" and points at GIDF (organised by ABC).
+// The retired sentence "No public ABC performance is announced yet." must not return.
+const strip = homeDated.slice(homeDated.indexOf('class="next-strip'), homeDated.indexOf('id="company"'));
+const nextPerformance = sets.upcoming.find(e => e.kind === "performance");
+if (nextPerformance) {
+  check("home strip is labelled Next on stage and names the performance", />Next on stage<\/p>/.test(strip) && strip.includes(nextPerformance.title.split(/\s+[·—]\s+/)[0].replace(/\s*\d{4}\s*$/, "").trim()));
+} else if (sets.upcoming.find(e => e.id === "gent-india-dans-festival-2027")) {
+  check("home strip says Coming up and names GIDF", />Coming up<\/p>/.test(strip) && !/Next on stage/.test(strip) && strip.includes('href="https://gidf.abcdans.com/" target="_blank" rel="noopener">Gent India Dans Festival, 7–9 May 2027, organised by ABC'));
+} else {
+  check("home strip says Coming up and is not empty", />Coming up<\/p>/.test(strip) && /class="next-line">[^<]+/.test(strip));
 }
-// With no ABC performance ahead, the GIDF row (organised by ABC, links to festival/) fills the list until 9 May 2027.
-const gidfOffered = stage.includes('href="https://gidf.abcdans.com/"');
-check("\"Next on stage\" is not empty", offered.length > 0 || gidfOffered);
+check("home strip keeps the news link and drops the retired sentence", strip.includes("Get ABC news") && !/No public ABC performance/.test(homeDated));
+check("/book/ no longer carries a Next on stage list", !/Next on stage/.test(readFileSync(join(ROOT, "book/index.html"), "utf8")));
 
-/* /learn/ claimed "Ten weekly classes" over a grid of eight, with Wednesday
-   Yoga 17:20 missing altogether. The authority is Event Submission's
-   docs/sep-2026-canonical.md, which lists nine Swapnil-taught slots:
-     Tue 18:30 Bollyfolk L2 · Tue 19:35 Yoga · Tue 20:40 Indian Dance Technique
-     Wed 17:20 Yoga · Wed 18:30 Bollyfolk Open · Wed 19:30 Bhangra L2
-     Wed 20:30 Indian Semi-Classical L2
-     Thu 18:30 Bollywood L2 · Thu 19:30 Bollywood L3
-   The written number and the grid must agree, and both must equal nine. */
+/* Redesign: weekly classes belong to Shoonya Dance Centre and workshops to
+   Swapnil, so /learn/ no longer lists a timetable. It used to claim a grid of
+   nine weekly classes (authority: Event Submission docs/sep-2026-canonical.md);
+   that grid now lives with Shoonya, and these checks pin the signpost instead. */
 const learnPage = readFileSync(join(ROOT, "learn/index.html"), "utf8");
-const WORDS = { eight: 8, nine: 9, ten: 10, eleven: 11 };
-const cells = (learnPage.match(/class="class-cell"/g) || []).length;
-const written = (learnPage.match(/\b(eight|nine|ten|eleven)\s+weekly classes/i) || [])[1];
-check("/learn/ shows nine weekly classes", cells === 9, `${cells} cells`);
-check("/learn/ says the same number it shows", WORDS[String(written).toLowerCase()] === cells, `says ${written}, shows ${cells}`);
-check("/learn/ lists Wednesday Yoga", /Wednesday<\/b><small>17:20/.test(learnPage));
+check("/learn/ lists no weekly timetable (Shoonya owns it)", !/class="class-cell"/.test(learnPage) && !/\bweekly classes\b[^<]*\bnine\b/i.test(learnPage));
+check("/learn/ sends weekly classes to Shoonya registration", learnPage.includes('href="https://schedule.shoonyadance.com/register/"') && /Weekly classes and registration are at Shoonya Dance Centre/.test(learnPage));
+check("/learn/ links the free Bollywood video course", learnPage.includes('href="../learn-to-dance-bollywood/"'));
 // Level names must match sep-2026-canonical.md and the personal site. ABC used
 // to say Foundation/Advanced/Progressive for what everyone else calls Level 2
 // and Level 3, and a beginner cannot tell those are the same thing.
@@ -274,18 +275,17 @@ const home = readFileSync(join(ROOT, "index.html"), "utf8");
 // strip tags first — the statement is typeset as "This is <em>ABC.</em>",
 // so a raw substring test would miss a statement that is plainly present
 const homeText = home.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-check("central statement present", /Not one dance/i.test(homeText) && /Not one stage/i.test(homeText)
-  && /Not one way to move/i.test(homeText) && /This is ABC/i.test(homeText));
-check("hero definition preserves the bold/serif type pairing",
-  home.includes('<p class="cap"><b>Indian dance with</b> <em>roots, context and joy.</em></p>'));
-check("Book ABC opens the enquiry form while Performances remains its own route",
-  home.includes('class="button button-yellow" href="contact/#book">Book ABC')
+// Redesign: the film opening states "Indian dance from Ghent." (was the "Not one dance / Not one stage" caption sequence).
+check("central statement present", /Indian dance from Ghent\./i.test(homeText) && /Indian dance with roots, context and joy\./i.test(homeText));
+check("hero statement preserves the plain/serif type pairing",
+  home.includes('<h1>Indian dance<br><em>from Ghent.</em></h1>'));
+// Redesign: the hero button reads "Book a performance" (was "Book ABC").
+check("Book a performance opens the enquiry form while Performances remains its own route",
+  home.includes('class="button button-yellow" href="contact/#book">Book a performance')
   && home.includes('href="book/">Performances</a>'));
-check("homepage keeps the agreed concise section order",
-  home.indexOf('id="events"') < home.indexOf('id="company"')
-  && home.indexOf('id="company"') < home.indexOf('id="performances"')
-  && home.indexOf('id="performances"') < home.indexOf('class="scene-pad t-yellow home-pathways"')
-  && home.indexOf('class="scene-pad t-yellow home-pathways"') < home.indexOf('id="contact-abc"'));
+// Redesign order: opening film, next strip, recent stages, offer, company, close (was events, company, performances, pathways, finale).
+const homeOrder = ['class="abc-opening', 'id="events"', 'aria-labelledby="recent"', 'aria-labelledby="work"', 'id="company"', 'class="abc-close'].map(m => home.indexOf(m));
+check("homepage keeps the agreed concise section order", homeOrder.every((p, i) => p >= 0 && (i === 0 || p > homeOrder[i - 1])));
 check("redundant homepage story, ownership marquee and archive strip are gone",
   !home.includes('id="story"') && !home.includes('Postcards from the road')
   && !home.includes('ABC performs') && !home.includes('yes, beginners too'));
@@ -313,10 +313,9 @@ check("no page links an edit master", !home.includes("_originals/") && !home.inc
 // No autoplay attribute: script starts the film so reduced motion is respected.
 check("hero muted looped playsinline", /<video[^>]*muted[^>]*loop[^>]*playsinline/.test(home));
 const learn = readFileSync(join(ROOT, "learn/index.html"), "utf8");
-check("online coaching is Zoom", learn.includes("Zoom"));
-// ABC = performances only since 2026-09-19: Learn's coaching and Garba-workshop
-// CTAs go to Swapnil personally, never to ABC's contact page.
-check("learn coaching/Garba CTAs point to swapnil.dance", (learn.match(/href="https:\/\/swapnil\.dance\/workshops\/" target="_blank" rel="noopener"/g) || []).length === 3);
+// Redesign: /learn/ no longer carries the online-coaching copy or the three swapnil.dance CTAs;
+// coaching and workshops are booked on swapnil.dance, so the page must not sell them itself.
+check("learn no longer carries coaching/Garba sales copy", !/Zoom|Garba/.test(learn) && !/swapnil\.dance/.test(learn));
 check("no learn coaching/workshop CTA routes to contact", !/href="\.\.\/contact\/"[^>]*>(Ask about (private )?coaching|Bring a Garba)/.test(learn));
 const festival = readFileSync(join(ROOT, "festival/index.html"), "utf8");
 check("festival redirects to the official GIDF site", festival.includes('rel="canonical" href="https://gidf.abcdans.com/"') && festival.includes('href="https://gidf.abcdans.com/"') && festival.includes('location.replace(target.href)'));
