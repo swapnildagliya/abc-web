@@ -15,7 +15,7 @@ const def = {
   depth: 1,
   nav: "whats-on/",
   title: "Indian dance events in Belgium and Europe — ABC",
-  desc: "Upcoming ABC performances, Indian dance workshops, classes and productions in Ghent, Belgium and across Europe.",
+  desc: "What is next for ABC a bollywood company, and the archive of past ABC performances, productions and Indian dance events in Belgium and Europe.",
   canonical: `${SITE}/whats-on/`,
   themeColor: "#10121A",
   ogImage: `${SITE}/assets/img/social/abc-whats-on-w2.jpg`,

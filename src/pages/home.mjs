@@ -66,8 +66,8 @@ def.afterMain = `<script>
   toggle.hidden = false;
   function playFilm() { openingFilm.play().catch(() => {}); }
   toggle.addEventListener("click", () => openingFilm.paused ? playFilm() : openingFilm.pause());
-  openingFilm.addEventListener("play", () => toggle.setAttribute("aria-label", "Pause opening film"));
-  openingFilm.addEventListener("pause", () => toggle.setAttribute("aria-label", "Play opening film"));
+  openingFilm.addEventListener("play", () => { toggle.setAttribute("aria-label", "Pause opening film"); toggle.dataset.state = "playing"; });
+  openingFilm.addEventListener("pause", () => { toggle.setAttribute("aria-label", "Play opening film"); toggle.dataset.state = "paused"; });
   if (!motionPreference.matches) playFilm();
   motionPreference.addEventListener("change", () => {
     if (motionPreference.matches) openingFilm.pause();
@@ -88,13 +88,13 @@ const body = `<section class="abc-opening t-night" id="top">
     <source src="assets/media/abc-hero-phone.mp4" media="(max-width: 720px)" type="video/mp4">
     <source src="assets/media/abc-hero-desktop.mp4" type="video/mp4">
   </video>
-  <button type="button" class="opening-toggle" aria-label="Play opening film" hidden></button>
+  <button type="button" class="opening-toggle" aria-label="Play opening film" data-state="paused" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="icon-play" d="M8 5l11 7-11 7z"/></svg></button>
 </section>
 ${nextStrip}
 <section class="company-section t-bone" aria-labelledby="recent"><h2 id="recent">Recently <em>on stage.</em></h2>
 <div class="company-pair">
 <article><figure class="photo-credit"><a href="sangam/"><img src="assets/img/sangam/sangam-ensemble.jpg" alt="The Sangam ensemble dancing in red and turquoise costumes across the stage" width="960" height="640" loading="lazy"></a><figcaption>Photo: Stijn Dejonckheere</figcaption></figure><p class="label">7–8 November 2026 · Ghent</p><h3>Sangam</h3><p>Two sold-out performances brought a village, a child and a river to the stage in ABC’s 70-minute production.</p><a href="sangam/#trailer">Watch the Sangam trailer →</a></article>
-<article><figure class="photo-credit"><img src="assets/img/events/benenwerk-2026-andy-mcsweeney.jpg" alt="Dancers and audience members join hands in a circle in a brick courtyard at Benenwerk in Bruges" width="2400" height="1600" loading="lazy"><figcaption>Photo: Andy McSweeney</figcaption></figure><p class="label">8 August 2026 · Bruges</p><h3>Benenwerk</h3><p>ABC took its ensemble outdoors for Benenwerk in Bruges.</p><a href="whats-on/#past-events">Explore past appearances →</a></article>
+<article><figure class="photo-credit"><img src="assets/img/events/benenwerk-2026-andy-mcsweeney.jpg" alt="Dancers and audience members join hands in a circle in a brick courtyard at Benenwerk in Bruges" width="1600" height="1066" loading="lazy"><figcaption>Photo: Andy McSweeney</figcaption></figure><p class="label">8 August 2026 · Bruges</p><h3>Benenwerk</h3><p>ABC took its ensemble outdoors for Benenwerk in Bruges.</p><a href="whats-on/#past-events">Explore past appearances →</a></article>
 </div></section>
 <section class="company-section t-night" aria-labelledby="work"><h2 id="work">On <em>your stage.</em></h2>
 <div class="proof-stats" aria-label="ABC in numbers"><span><b>40+</b>Stages and events</span><span><b>5</b>Dance languages</span><span><b>2017</b>On stage since</span></div>

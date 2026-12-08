@@ -44,9 +44,13 @@
 .company-section .photo-credit figcaption { font-size:.8rem; opacity:.7; }
 @media(max-width:720px){.company-pair{grid-template-columns:1fr}.page-home .abc-opening{min-height:84svh;padding-bottom:5rem}.abc-opening::after{background:linear-gradient(0deg,rgba(8,10,16,.94),rgba(8,10,16,.12))}}
 .page-home .abc-opening::after { bottom:0; }
-.opening-toggle { position:absolute; inset:0; z-index:1; border:0; padding:0; background:transparent; color:white; cursor:pointer; }
-.opening-toggle:focus-visible { outline:3px solid currentColor; outline-offset:-5px; }
-.opening-toggle:focus-visible::after { content:attr(aria-label); position:absolute; bottom:1rem; right:1rem; background:#10121a; padding:.5rem .75rem; }
+/* Visible pause/play (WCAG 2.2.2): a small round button on the film, not an invisible full-cover layer. */
+.opening-toggle { position:absolute; right:clamp(1rem,3vw,2rem); bottom:clamp(1rem,3vw,2rem); z-index:3; width:2.75rem; height:2.75rem; display:grid; place-items:center; padding:0; border:1px solid rgba(255,255,255,.55); border-radius:50%; background:rgba(16,18,26,.55); color:#fff; cursor:pointer; }
+.opening-toggle:hover { background:rgba(16,18,26,.85); }
+.opening-toggle:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+.opening-toggle svg { width:1.1rem; height:1.1rem; fill:currentColor; }
+.opening-toggle .icon-pause, .opening-toggle[data-state="playing"] .icon-play { display:none; }
+.opening-toggle[data-state="playing"] .icon-pause { display:inline; }
 .page-home .abc-opening-copy { z-index:2; }
 .ensemble-photo { overflow:hidden; aspect-ratio:16/10; }
 .company-ensemble .ensemble-photo img { width:100%; height:100%; margin:0; transform:scale(1.05); }
@@ -56,7 +60,7 @@
   .page-home .abc-opening-copy { padding:1.25rem 5vw 3rem; text-shadow:none; }
   .page-home .abc-opening-copy > :first-child { margin-top:0; }
   .page-home .abc-opening::after { display:none; }
-  .page-home .opening-toggle { inset:var(--header-h) 0 auto 0; height:auto; aspect-ratio:16/9; }
+  .page-home .opening-toggle { top:calc(var(--header-h) + 56.25vw - 3.5rem); bottom:auto; right:.75rem; }
 }
 .next-strip { display:flex; flex-wrap:wrap; align-items:baseline; gap:.6rem 2rem; padding:1.4rem 5vw; border-top:1px solid var(--line-light); }
 .next-strip .label { margin:0; }
@@ -104,13 +108,13 @@
     <source src="assets/media/abc-hero-phone.mp4" media="(max-width: 720px)" type="video/mp4">
     <source src="assets/media/abc-hero-desktop.mp4" type="video/mp4">
   </video>
-  <button type="button" class="opening-toggle" aria-label="Play opening film" hidden></button>
+  <button type="button" class="opening-toggle" aria-label="Play opening film" data-state="paused" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="icon-play" d="M8 5l11 7-11 7z"/></svg></button>
 </section>
 <section class="next-strip t-night" id="events" aria-labelledby="next"><p class="label" id="next">Coming up</p><p class="next-line"><a href="https://gidf.abcdans.com/" target="_blank" rel="noopener">Gent India Dans Festival, 7–9 May 2027, organised by ABC ↗</a></p><a class="next-news" href="https://www.shoonyadance.com/abc-news" target="_blank" rel="noopener">Get ABC news ↗</a></section>
 <section class="company-section t-bone" aria-labelledby="recent"><h2 id="recent">Recently <em>on stage.</em></h2>
 <div class="company-pair">
 <article><figure class="photo-credit"><a href="sangam/"><img src="assets/img/sangam/sangam-ensemble.jpg" alt="The Sangam ensemble dancing in red and turquoise costumes across the stage" width="960" height="640" loading="lazy"></a><figcaption>Photo: Stijn Dejonckheere</figcaption></figure><p class="label">7–8 November 2026 · Ghent</p><h3>Sangam</h3><p>Two sold-out performances brought a village, a child and a river to the stage in ABC’s 70-minute production.</p><a href="sangam/#trailer">Watch the Sangam trailer →</a></article>
-<article><figure class="photo-credit"><img src="assets/img/events/benenwerk-2026-andy-mcsweeney.jpg" alt="Dancers and audience members join hands in a circle in a brick courtyard at Benenwerk in Bruges" width="2400" height="1600" loading="lazy"><figcaption>Photo: Andy McSweeney</figcaption></figure><p class="label">8 August 2026 · Bruges</p><h3>Benenwerk</h3><p>ABC took its ensemble outdoors for Benenwerk in Bruges.</p><a href="whats-on/#past-events">Explore past appearances →</a></article>
+<article><figure class="photo-credit"><img src="assets/img/events/benenwerk-2026-andy-mcsweeney.jpg" alt="Dancers and audience members join hands in a circle in a brick courtyard at Benenwerk in Bruges" width="1600" height="1066" loading="lazy"><figcaption>Photo: Andy McSweeney</figcaption></figure><p class="label">8 August 2026 · Bruges</p><h3>Benenwerk</h3><p>ABC took its ensemble outdoors for Benenwerk in Bruges.</p><a href="whats-on/#past-events">Explore past appearances →</a></article>
 </div></section>
 <section class="company-section t-night" aria-labelledby="work"><h2 id="work">On <em>your stage.</em></h2>
 <div class="proof-stats" aria-label="ABC in numbers"><span><b>40+</b>Stages and events</span><span><b>5</b>Dance languages</span><span><b>2017</b>On stage since</span></div>
@@ -128,8 +132,8 @@
   toggle.hidden = false;
   function playFilm() { openingFilm.play().catch(() => {}); }
   toggle.addEventListener("click", () => openingFilm.paused ? playFilm() : openingFilm.pause());
-  openingFilm.addEventListener("play", () => toggle.setAttribute("aria-label", "Pause opening film"));
-  openingFilm.addEventListener("pause", () => toggle.setAttribute("aria-label", "Play opening film"));
+  openingFilm.addEventListener("play", () => { toggle.setAttribute("aria-label", "Pause opening film"); toggle.dataset.state = "playing"; });
+  openingFilm.addEventListener("pause", () => { toggle.setAttribute("aria-label", "Play opening film"); toggle.dataset.state = "paused"; });
   if (!motionPreference.matches) playFilm();
   motionPreference.addEventListener("change", () => {
     if (motionPreference.matches) openingFilm.pause();
