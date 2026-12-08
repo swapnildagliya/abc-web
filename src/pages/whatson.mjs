@@ -51,9 +51,14 @@ const pastGroups = years.map(y => {
 // kinds (GIDF, Shoonya series) are not listed here; GIDF has its own site.
 const upcomingPerformances = upcoming.filter(e => e.kind === "performance");
 const nextPerformance = upcomingPerformances[0];
+// The owner retired "will be announced" lines as useless: say what is coming
+// (GIDF, organised by ABC, on its own site), or say nothing.
+const gidfAhead = upcoming.find(e => e.id === "gent-india-dans-festival-2027");
 const agendaLine = nextPerformance
   ? `Next on stage: <a href="#${nextPerformance.id}">${nextPerformance.title}</a>, ${longRange(nextPerformance)}.`
-  : "The next public ABC performance will be announced here.";
+  : gidfAhead
+    ? `Coming up: <a href="https://gidf.abcdans.com/" target="_blank" rel="noopener">Gent India Dans Festival, ${longRange(gidfAhead)}, organised by ABC ↗</a>`
+    : "";
 
 // Any upcoming public performance is listed in full, so the home strip and the
 // line above can link to its entry. With none ahead this block is empty.

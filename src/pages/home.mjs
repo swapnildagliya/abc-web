@@ -25,11 +25,9 @@ if (nextShow) {
 } else if (gidf) {
   stripLabel = "Coming up";
   stripLine = `<a href="https://gidf.abcdans.com/" target="_blank" rel="noopener">${shortTitle(gidf)}, ${longRange(gidf)}, organised by ABC ↗</a>`;
-} else {
-  stripLabel = "Coming up";
-  stripLine = "New dates are announced here as soon as they are confirmed.";
 }
-const nextStrip = `<section class="next-strip t-night" id="events" aria-labelledby="next"><p class="label" id="next">${stripLabel}</p><p class="next-line">${stripLine}</p><a class="next-news" href="https://www.shoonyadance.com/abc-news" target="_blank" rel="noopener">Get ABC news ↗</a></section>`;
+// Nothing ahead: no strip at all, rather than a line that says nothing.
+const nextStrip = !stripLabel ? "" : `<section class="next-strip t-night" id="events" aria-labelledby="next"><p class="label" id="next">${stripLabel}</p><p class="next-line">${stripLine}</p><a class="next-news" href="https://www.shoonyadance.com/abc-news" target="_blank" rel="noopener">Get ABC news ↗</a></section>`;
 
 const def = {
   bare: true,

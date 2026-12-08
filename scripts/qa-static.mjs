@@ -160,9 +160,12 @@ if (nextPerformance) {
 } else if (sets.upcoming.find(e => e.id === "gent-india-dans-festival-2027")) {
   check("home strip says Coming up and names GIDF", />Coming up<\/p>/.test(strip) && !/Next on stage/.test(strip) && strip.includes('href="https://gidf.abcdans.com/" target="_blank" rel="noopener">Gent India Dans Festival, 7–9 May 2027, organised by ABC'));
 } else {
-  check("home strip says Coming up and is not empty", />Coming up<\/p>/.test(strip) && /class="next-line">[^<]+/.test(strip));
+  // Nothing ahead: the strip is left out rather than saying nothing.
+  check("home strip is absent when nothing is ahead", !homeDated.includes('class="next-strip'));
 }
-check("home strip keeps the news link and drops the retired sentence", strip.includes("Get ABC news") && !/No public ABC performance/.test(homeDated));
+const stripShown = homeDated.includes('class="next-strip');
+check("home strip keeps the news link and drops the retired sentence", (!stripShown || strip.includes("Get ABC news")) && !/No public ABC performance/.test(homeDated));
+check("no page says a date 'will be announced'", !/will be announced here|announced here as soon/.test(homeDated + readFileSync(join(ROOT, "whats-on/index.html"), "utf8")));
 check("/book/ no longer carries a Next on stage list", !/Next on stage/.test(readFileSync(join(ROOT, "book/index.html"), "utf8")));
 
 /* Redesign: weekly classes belong to Shoonya Dance Centre and workshops to
@@ -284,7 +287,7 @@ check("Book a performance opens the enquiry form while Performances remains its 
   home.includes('class="button button-yellow" href="contact/#book">Book a performance')
   && home.includes('href="book/">Performances</a>'));
 // Redesign order: opening film, next strip, recent stages, offer, company, close (was events, company, performances, pathways, finale).
-const homeOrder = ['class="abc-opening', 'id="events"', 'aria-labelledby="recent"', 'aria-labelledby="work"', 'id="company"', 'class="abc-close'].map(m => home.indexOf(m));
+const homeOrder = ['class="abc-opening', ...(home.includes('id="events"') ? ['id="events"'] : []), 'aria-labelledby="recent"', 'aria-labelledby="work"', 'id="company"', 'class="abc-close'].map(m => home.indexOf(m));
 check("homepage keeps the agreed concise section order", homeOrder.every((p, i) => p >= 0 && (i === 0 || p > homeOrder[i - 1])));
 check("redundant homepage story, ownership marquee and archive strip are gone",
   !home.includes('id="story"') && !home.includes('Postcards from the road')
