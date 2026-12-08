@@ -57,7 +57,7 @@ const body = `
         <p class="intro-copy fx lead">A glimpse of ABC: Bollywood, Garba, Ghoomar and semi-classical dance, moving from one performance to the next.</p>
       </div>
       <figure class="reel">
-        <video data-booking-video controls muted loop playsinline preload="metadata" poster="../assets/media/booking/desi-girl.jpg" aria-label="ABC performance highlights" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px">
+        <video data-booking-video controls muted loop playsinline preload="metadata" poster="../assets/media/booking/highlights-poster.jpg" aria-label="ABC performance highlights" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px">
           <source src="../assets/media/booking/highlights.mp4?v=20261104" type="video/mp4">
           Your browser cannot play this video. Watch the full performances using the links below.
         </video>
