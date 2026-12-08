@@ -47,9 +47,13 @@
 .page-home .abc-opening-copy { z-index:2; }
 .ensemble-photo { overflow:hidden; aspect-ratio:16/10; }
 .company-ensemble .ensemble-photo img { width:100%; height:100%; margin:0; transform:scale(1.05); }
-.opening-trailer { position:absolute; inset:0; overflow:hidden; opacity:0; pointer-events:none; container-type:size; }
-.opening-trailer.is-playing { opacity:1; }
-.opening-trailer iframe { position:absolute; top:50%; left:50%; width:max(100cqw,177.78cqh); height:max(100cqh,56.25cqw); transform:translate(-50%,-50%); border:0; }
+@media(max-width:720px){
+  .page-home .abc-opening { flex-direction:column; align-items:stretch; min-height:0; padding:var(--header-h) 0 0; background:#10121a; }
+  .page-home .abc-opening-film { position:relative; inset:auto; order:-1; height:auto; aspect-ratio:16/9; }
+  .page-home .abc-opening-copy { padding:1.6rem 5vw 3rem; text-shadow:none; }
+  .page-home .abc-opening::after { display:none; }
+  .page-home .opening-toggle { inset:var(--header-h) 0 auto 0; height:auto; aspect-ratio:16/9; }
+}
 </style>
 </head>
 <body class="page-home">
@@ -82,11 +86,10 @@
     <p class="abc-signature">Indian dance with roots, context and joy.</p>
     <div class="button-row"><a class="button button-yellow" href="contact/#book">Book a performance</a><a class="button button-outline" href="whats-on/">What’s on</a></div>
   </div>
-  <video class="abc-opening-film" aria-hidden="true" disablepictureinpicture muted loop playsinline preload="metadata" poster="assets/img/gidf/finale-hero.jpg" >
-    <source src="assets/media/phone-hq.mp4" media="(max-width: 720px)" type="video/mp4">
-    <source src="assets/media/hero-loop-desktop-cut.mp4" type="video/mp4">
+  <video class="abc-opening-film" aria-hidden="true" disablepictureinpicture muted loop playsinline preload="metadata" poster="assets/img/abc-hero-poster.jpg">
+    <source src="assets/media/abc-hero-phone.mp4" media="(max-width: 720px)" type="video/mp4">
+    <source src="assets/media/abc-hero-desktop.mp4" type="video/mp4">
   </video>
-  <div class="opening-trailer" aria-hidden="true"><div id="sangam-hero-player"></div></div>
   <button type="button" class="opening-toggle" aria-label="Play opening film" hidden></button>
 </section>
 <section class="company-section t-bone" aria-labelledby="recent"><h2 id="recent">Recently <em>on stage.</em></h2>
@@ -103,129 +106,14 @@
 <section class="abc-close t-blue"><h2>Bring ABC to your stage.</h2><a class="button button-yellow" href="contact/#book">Book a performance</a></section></main>
 <script>
   const openingFilm = document.querySelector(".abc-opening-film");
-  function loadDesktopReel(video) {
-    if (matchMedia("(max-width: 720px)").matches) return;
-    const directory = "assets/media/hq/";
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = directory + "reel.m3u8";
-      return;
-    }
-    const codec = 'video/mp4; codecs="avc1.640028"';
-    if (!window.MediaSource?.isTypeSupported(codec)) return;
-    const media = new MediaSource();
-    const mediaUrl = URL.createObjectURL(media);
-    media.addEventListener("sourceopen", async () => {
-      try {
-        const buffer = media.addSourceBuffer(codec);
-        const response = await fetch(directory + "reel.m3u8");
-        if (!response.ok) throw new Error("Missing playlist");
-        const playlist = await response.text();
-        const files = ["init.mp4", ...playlist.split(/\r?\n/).filter(line => /^part-\d+\.m4s$/.test(line))];
-        if (files.length < 2) throw new Error("Missing video segments");
-        for (const file of files) {
-          const segment = await fetch(directory + file);
-          if (!segment.ok) throw new Error("Missing video segment");
-          const bytes = await segment.arrayBuffer();
-          await new Promise((resolve, reject) => {
-            buffer.addEventListener("updateend", resolve, { once: true });
-            buffer.addEventListener("error", reject, { once: true });
-            buffer.appendBuffer(bytes);
-          });
-        }
-        media.endOfStream();
-      } catch {
-        const resume = !video.paused;
-        video.src = "assets/media/hero-loop-desktop-cut.mp4";
-        if (resume) video.play().catch(() => {});
-      } finally {
-        URL.revokeObjectURL(mediaUrl);
-      }
-    }, { once: true });
-    video.src = mediaUrl;
-  }
-  loadDesktopReel(openingFilm);
-  const trailerLayer = document.querySelector(".opening-trailer");
-  let trailerCues = [
-    { from: 3, until: 9, trailerStart: 14 },
-    { from: 12, until: 18, trailerStart: 32 }
-  ];
-  openingFilm.addEventListener("loadedmetadata", () => {
-    if (openingFilm.duration < 11) {
-      trailerCues = [
-        { from: 1.5, until: 4, trailerStart: 14 },
-        { from: 6, until: 8.5, trailerStart: 32 }
-      ];
-    }
-  });
-  openingFilm.addEventListener("timeupdate", () => {
-    if (openingFilm.duration > 18.5 && openingFilm.currentTime >= 18) openingFilm.currentTime = 0;
-  });
-  let trailer;
-  let ready = false;
-  let activeCue;
-  function syncTrailer() {
-    if (!ready) return;
-    const time = openingFilm.currentTime;
-    const cue = trailerCues.find(part => time >= part.from && time < part.until);
-    if (cue !== activeCue) {
-      trailerLayer.classList.remove("is-playing");
-      activeCue = cue;
-      if (cue) trailer.seekTo(cue.trailerStart + time - cue.from, true);
-    }
-    if (!cue || openingFilm.paused) {
-      if (!cue) trailerLayer.classList.remove("is-playing");
-      trailer.pauseVideo();
-    } else {
-      trailer.playVideo();
-    }
-  }
-  window.onYouTubeIframeAPIReady = () => {
-    trailer = new YT.Player("sangam-hero-player", {
-      host: "https://www.youtube-nocookie.com",
-      videoId: "FagAiXBgyds",
-      playerVars: { controls: 0, playsinline: 1, disablekb: 1, rel: 0, origin: location.origin },
-      events: {
-        onReady(event) {
-          event.target.mute();
-          event.target.getIframe().tabIndex = -1;
-          ready = true;
-          syncTrailer();
-        },
-        onStateChange(event) {
-          if (event.data === YT.PlayerState.PLAYING && activeCue && !openingFilm.paused) {
-            trailerLayer.classList.add("is-playing");
-          } else if (event.data !== YT.PlayerState.PAUSED || !openingFilm.paused) {
-            trailerLayer.classList.remove("is-playing");
-          }
-        },
-        onError() { ready = false; trailerLayer.classList.remove("is-playing"); }
-      }
-    });
-  };
-  openingFilm.addEventListener("play", () => {
-    if (!document.getElementById("sangam-player-api")) {
-      const api = document.createElement("script");
-      api.id = "sangam-player-api";
-      api.src = "https://www.youtube.com/iframe_api";
-      document.head.append(api);
-    }
-    syncTrailer();
-  });
-  openingFilm.addEventListener("pause", syncTrailer);
-  openingFilm.addEventListener("timeupdate", () => {
-    const time = openingFilm.currentTime;
-    if (activeCue !== trailerCues.find(cue => time >= cue.from && time < cue.until)) syncTrailer();
-  });
-  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   const toggle = document.querySelector(".opening-toggle");
+  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
   toggle.hidden = false;
   function playFilm() { openingFilm.play().catch(() => {}); }
   toggle.addEventListener("click", () => openingFilm.paused ? playFilm() : openingFilm.pause());
   openingFilm.addEventListener("play", () => toggle.setAttribute("aria-label", "Pause opening film"));
   openingFilm.addEventListener("pause", () => toggle.setAttribute("aria-label", "Play opening film"));
-  if (!motionPreference.matches) {
-    openingFilm.play().catch(() => {});
-  }
+  if (!motionPreference.matches) playFilm();
   motionPreference.addEventListener("change", () => {
     if (motionPreference.matches) openingFilm.pause();
   });

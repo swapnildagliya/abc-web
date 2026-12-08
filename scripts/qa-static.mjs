@@ -307,9 +307,11 @@ check("no room metaphor", !/room to move|kind of room/i.test(home));
 // The homepage linked the 17.1 MiB edit master until 2026-09-08, so every
 // desktop visitor downloaded it. Masters live in assets/media/_originals/ and
 // must never be linked from a page.
-check("hero uses the web cut + mobile source", home.includes("hero-loop-1080p.mp4") && home.includes("hero-loop.mp4"));
+check("hero uses the one-file desktop + phone films", home.includes("abc-hero-desktop.mp4") && home.includes("abc-hero-phone.mp4"));
+check("hero loads no stream loader or YouTube player", !/iframe_api|\.m3u8|MediaSource/.test(home));
 check("no page links an edit master", !home.includes("_originals/") && !home.includes("-master.mp4"));
-check("hero muted looped playsinline", /<video[^>]*autoplay[^>]*muted[^>]*loop[^>]*playsinline/.test(home));
+// No autoplay attribute: script starts the film so reduced motion is respected.
+check("hero muted looped playsinline", /<video[^>]*muted[^>]*loop[^>]*playsinline/.test(home));
 const learn = readFileSync(join(ROOT, "learn/index.html"), "utf8");
 check("online coaching is Zoom", learn.includes("Zoom"));
 // ABC = performances only since 2026-09-19: Learn's coaching and Garba-workshop
