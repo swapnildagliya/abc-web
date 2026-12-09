@@ -1,5 +1,7 @@
 # ASSET MAP — Fable 5 Motion Concept
 
+> **2026-12-09 — owner decision:** no Michael Backaert photos anywhere on abcdans.com (files removed; QA guard). Prefer lively, colourful GROUP photos, not Swapnil solos (founder section excepted). Replacements: `abc/abc-lavani-group-gidf2026-stijn.jpg` (home company), `abc/abc-lavani-turn-gidf2026-stijn.jpg` (about hero), `abc/abc-lavani-stage-gidf2026-stijn.jpg` (contact hero, replaces the Tera Taali solo cutout), `social/abc-company-gidf2026.jpg` (about + contact link previews). All PC Stijn Dejonckheere, GIDF 2026 No Logo "08) ABC".
+
 > **v4.1:** the "THIS IS ABC" manifesto now shows ABC frames only (Swapnil's
 > catch — guest artists next to that statement contradicted it). Guest-artist
 > frames live on the festival page.

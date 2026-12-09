@@ -167,6 +167,7 @@ const stripShown = homeDated.includes('class="next-strip');
 check("home strip keeps the news link and drops the retired sentence", (!stripShown || strip.includes("Get ABC news")) && !/No public ABC performance/.test(homeDated));
 check("no page says a date 'will be announced'", !/will be announced here|announced here as soon/.test(homeDated + readFileSync(join(ROOT, "whats-on/index.html"), "utf8")));
 check("no page uses the GIDF Grand Finale student photo (finale-hero.jpg)", routes.every(r => !readFileSync(join(ROOT, r, "index.html"), "utf8").includes("finale-hero")));
+check("no page uses a Michael Backaert photo (owner decision 2026-12-09)", routes.every(r => !/backaert|tera-taali-gidf-2023/i.test(readFileSync(join(ROOT, r, "index.html"), "utf8"))));
 check("every local CSS/JS link carries a content fingerprint (?v=)", routes.every(r => !/(?:href|src)="(?:\.\.\/)*\/?assets\/(?:css|js)\/[\w.-]+\.(?:css|js)(?!\?v=[0-9a-f]{10}")/.test(readFileSync(join(ROOT, r, "index.html"), "utf8"))));
 check("/book/ no longer carries a Next on stage list", !/Next on stage/.test(readFileSync(join(ROOT, "book/index.html"), "utf8")));
 

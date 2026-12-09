@@ -18,7 +18,7 @@ const def = {
   desc: "Book ABC for an Indian dance performance in Belgium or Europe, with clear routes to Shoonya classes, Swapnil workshops and GIDF.",
   canonical: `${SITE}/contact/`,
   themeColor: "#164BD8",
-  ogImage: `${SITE}/assets/img/cutouts/tera-taali.png`,
+  ogImage: `${SITE}/assets/img/social/abc-company-gidf2026.jpg`,
   bodyClass: "page-contact",
   cinematic: true,
   schemas: [FAQ_SCHEMA],
@@ -40,7 +40,7 @@ const body = `
         </div>
       </div>
       <div class="inner-hero-visual contain" style="align-self:end">
-        <img class="fx-right drift" data-scrub style="--drift:-24px; max-height:64vh; width:auto; margin-inline:auto; filter: drop-shadow(0 26px 40px rgba(0,0,20,.5))" src="../assets/img/cutouts/tera-taali.png" alt="ABC artistic director Swapnil Dagliya performing Tera Taali, smiling with brass pots balanced on his head" width="1012" height="959">
+        <figure class="frame fx-right contact-photo"><img src="../assets/img/abc/abc-lavani-stage-gidf2026-stijn.jpg" alt="ABC dancers in mirrored red, yellow and blue costumes spinning on a blue-lit stage" width="1600" height="1067" decoding="async"><figcaption><span>ABC company · GIDF 2026 · PC Stijn Dejonckheere</span></figcaption></figure>
         <p class="inner-hero-note script-note" style="color:var(--bone)">ideas welcome. details helpful.</p>
         <div class="stamp" aria-hidden="true"><strong>Rough ideas</strong><span>welcome</span></div>
       </div>

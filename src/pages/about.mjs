@@ -7,7 +7,7 @@ const def = {
   desc: "Meet ABC, the Ghent-based Indian dance company founded by Swapnil Dagliya in 2017, and the dancers behind its performances and productions.",
   canonical: `${SITE}/about/`,
   themeColor: "#FAF8F3",
-  ogImage: `${SITE}/assets/img/gidf/tera-taali-gidf-2023.jpg`,
+  ogImage: `${SITE}/assets/img/social/abc-company-gidf2026.jpg`,
   bodyClass: "page-about",
   cinematic: true,
   headerLight: true,
@@ -46,8 +46,8 @@ const body = `
       </div>
       <div class="inner-hero-visual">
         <figure class="frame sweep fx-scale" style="aspect-ratio: 3/4; max-height: 74vh">
-          <img src="../assets/img/abc/garba-company-gala2023-backaert.jpg" alt="ABC company dancers mid-Garba with Swapnil Dagliya at centre" width="1613" height="2400">
-          <figcaption><span>ABC company · PC Michael Backaert</span></figcaption>
+          <img src="../assets/img/abc/abc-lavani-turn-gidf2026-stijn.jpg" alt="ABC dancers in mirrored red and yellow costumes turning across a blue-lit stage" width="1613" height="2400">
+          <figcaption><span>ABC company · GIDF 2026 · PC Stijn Dejonckheere</span></figcaption>
         </figure>
         <p class="inner-hero-note script-note">many forms. one company.</p>
         <div class="stamp" aria-hidden="true"><strong>Ghent</strong><span>since 2017</span></div>
