@@ -64,6 +64,9 @@ const body = `
       <script src="../assets/js/booking-reel.js?v=20261209" defer></script>
       <script src="../assets/js/video-cards.js" defer></script>
       <h3 class="sub-head fx" id="full-performances-title">Full performances</h3>
+      <div class="vgrid vgrid-single vgrid-lead">
+        ${videoCard("aYaGl17ZXrQ", "Ghar More Pardesiya", "2:21")}
+      </div>
       <div class="vgrid" aria-labelledby="full-performances-title">
         ${videoCard("QQepxRyLCiw", "Bollywood medley", "5:21")}
         ${videoCard("Vhddd75LQCU", "Ghoomar", "4:24")}
