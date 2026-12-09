@@ -84,9 +84,9 @@ const body = `<section class="abc-opening t-night" id="top">
     <p class="abc-signature">Indian dance with roots, context and joy.</p>
     <div class="button-row"><a class="button button-yellow" href="contact/#book">Book a performance</a><a class="button button-outline" href="whats-on/">What’s on</a></div>
   </div>
-  <video class="abc-opening-film" aria-hidden="true" disablepictureinpicture muted loop playsinline preload="metadata" poster="assets/img/abc-hero-poster.jpg?v=20261209">
-    <source src="assets/media/abc-hero-phone.mp4?v=20261209" media="(max-width: 720px)" type="video/mp4">
-    <source src="assets/media/abc-hero-desktop.mp4?v=20261209" type="video/mp4">
+  <video class="abc-opening-film" aria-hidden="true" disablepictureinpicture muted loop playsinline preload="metadata" poster="assets/img/abc-hero-poster.jpg?v=20261209b">
+    <source src="assets/media/abc-hero-phone.mp4?v=20261209b" media="(max-width: 720px)" type="video/mp4">
+    <source src="assets/media/abc-hero-desktop.mp4?v=20261209b" type="video/mp4">
   </video>
   <button type="button" class="opening-toggle" aria-label="Play opening film" data-state="paused" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="icon-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="icon-play" d="M8 5l11 7-11 7z"/></svg></button>
 </section>
