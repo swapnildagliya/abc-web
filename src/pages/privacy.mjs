@@ -25,7 +25,7 @@ const def = {
   desc: "What ABC a bollywood company collects through its enquiry forms, who processes it, how long it is kept, and how to have it deleted.",
   canonical: `${SITE}/privacy/`,
   themeColor: "#10121A",
-  ogImage: `${SITE}/assets/img/gidf/finale-hero.jpg`,
+  ogImage: `${SITE}/assets/img/social/abc-home-h1.jpg`,
   bodyClass: "page-legal",
   headerLight: true,
 };

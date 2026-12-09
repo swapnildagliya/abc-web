@@ -19,7 +19,7 @@ const def = {
   desc: "Book ABC for Bollywood, Bhangra, Garba and Indian folk stage performances and original productions across Belgium and Europe.",
   canonical: `${SITE}/book/`,
   themeColor: "#10121A",
-  ogImage: `${SITE}/assets/img/gidf/finale-hero.jpg`,
+  ogImage: `${SITE}/assets/img/social/abc-home-h1.jpg`,
   bodyClass: "page-book",
   cinematic: true,
   schemas: [FAQ_SCHEMA],

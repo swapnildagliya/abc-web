@@ -20,7 +20,7 @@ const hubDef = {
   desc: "Ten free beginner Bollywood dance lessons with Swapnil Dagliya. Learn practical steps at home and use them with the music you love.",
   canonical: `${SITE}/learn-to-dance-bollywood/`,
   themeColor: "#FBC70F",
-  ogImage: `${SITE}/assets/img/gidf/finale-hero.jpg`,
+  ogImage: `${SITE}/assets/img/social/abc-home-h1.jpg`,
   bodyClass: "page-course",
   headerLight: true,
   schemas: [COURSE_SCHEMA],
@@ -119,7 +119,7 @@ function lessonPage(lesson) {
     desc: lesson.desc.replaceAll("&quot;", '"'),
     canonical: `${SITE}/learn-to-dance-bollywood/${lesson.slug}/`,
     themeColor: "#FBC70F",
-    ogImage: `${SITE}/assets/img/gidf/finale-hero.jpg`,
+    ogImage: `${SITE}/assets/img/social/abc-home-h1.jpg`,
     bodyClass: "page-course page-lesson",
     headerLight: true,
     schemas: [JSON.stringify([

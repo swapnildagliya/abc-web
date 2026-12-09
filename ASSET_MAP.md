@@ -83,6 +83,7 @@ stretching. Reduced-motion keeps every final composition fully assembled.
 ## GIDF stage photography (credited)
 
 ### `gidf/finale-hero.jpg` — 2000×1333 · PC Stijn Dejonckheere
+**2026-12-09: student photo (ABC + Shoonya students, Grand Finale). Not to be used on abcdans.com. Removed as link preview from /book/, the course and /privacy/; they now use `social/abc-home-h1.jpg`.**
 - **Depicts:** the GIDF Gala finale — ~25 dancers in Garba dress mid-move, audience
   silhouettes in the foreground, warm reds against the blue-lit floor.
 - **Role — "the company portrait":** HOME Act II full-bleed panorama (the single
