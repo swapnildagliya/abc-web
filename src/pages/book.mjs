@@ -53,7 +53,6 @@ const body = `
       <div class="intro">
         <div><p class="label fx">ABC on stage</p>
           <h2 class="fx">See it<br><em class="solo">move.</em></h2></div>
-        <p class="intro-copy fx lead">Start with a short highlights reel, then watch full pieces.</p>
       </div>
       <figure class="reel">
         <video data-booking-video controls muted loop playsinline preload="metadata" poster="../assets/media/booking/highlights-poster.jpg" aria-label="ABC performance highlights">
