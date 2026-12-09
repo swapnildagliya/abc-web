@@ -51,8 +51,8 @@ const body = `
       </div>
       <div class="inner-hero-visual">
         <figure class="frame sweep fx-scale">
-          <img src="../assets/img/abc/garba-ensemble-gala2023-backaert.jpg" alt="ABC company Garba ensemble mid-performance in mirrored costumes" width="2400" height="1613">
-          <figcaption><span>ABC company · GIDF Gala 2023 · Photo: Michael Backaert</span></figcaption>
+          <img src="../assets/img/abc/abc-ensemble-gidf2026-stijn.jpg" alt="ABC dancers in red, yellow and blue mirrored skirts dancing with arms raised on a blue-lit stage" width="1800" height="1200">
+          <figcaption><span>ABC company · GIDF 2026 · Photo: Stijn Dejonckheere</span></figcaption>
         </figure>
         <div class="stamp" aria-hidden="true"><strong>Live</strong><span>not flat</span></div>
       </div>
@@ -63,11 +63,11 @@ const body = `
       <div class="intro">
         <div><p class="label fx">ABC on stage</p>
           <h2 class="fx">See it<br><em class="solo">move.</em></h2></div>
-        <p class="intro-copy fx lead">Start with twenty seconds of highlights, then watch full pieces.</p>
+        <p class="intro-copy fx lead">Start with a short highlights reel, then watch full pieces.</p>
       </div>
       <figure class="reel">
         <video data-booking-video controls muted loop playsinline preload="metadata" poster="../assets/media/booking/highlights-poster.jpg" aria-label="ABC performance highlights">
-          <source src="../assets/media/booking/highlights.mp4?v=20261104" type="video/mp4">
+          <source src="../assets/media/booking/highlights.mp4?v=20261209" type="video/mp4">
           Your browser cannot play this video. Watch the full performances below.
         </video>
         <figcaption class="small">Highlights · Bollywood, Garba, semi-classical, Ghoomar and more.</figcaption>
@@ -78,7 +78,6 @@ const body = `
       <div class="vgrid" aria-labelledby="full-performances-title">
         ${videoCard("QQepxRyLCiw", "Bollywood medley", "5:21")}
         ${videoCard("Vhddd75LQCU", "Ghoomar", "4:24")}
-        ${videoCard("BBAAFFImV7E", "Raataan Lambiyan", "2:40")}
         ${videoCard("kar8d5Spvwc", "Garba fusion", "3:00")}
       </div>
     </section>
