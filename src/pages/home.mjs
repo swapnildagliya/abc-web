@@ -19,7 +19,7 @@ const gidf = upcoming.find(e => e.id === "gent-india-dans-festival-2027");
 const shortTitle = e => e.title.split(/\s+[·—]\s+/)[0].replace(/\s*\d{4}\s*$/, "").trim();
 let stripLabel, stripLine;
 if (nextShow) {
-  const href = nextShow.id === "sangam-2026" ? "sangam/" : `whats-on/#${nextShow.id}`;
+  const href = nextShow.id.startsWith("sangam-") ? "sangam/" : `whats-on/#${nextShow.id}`;
   stripLabel = "Next on stage";
   stripLine = `<a href="${href}"><strong>${shortTitle(nextShow)}</strong>, ${longRange(nextShow)}</a>.`;
 } else if (gidf) {

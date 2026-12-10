@@ -49,6 +49,25 @@ const EVENT_SCHEMA = JSON.stringify([
     typicalAgeRange: "8-",
   },
   {
+    "@context": "https://schema.org", "@type": "TheaterEvent",
+    name: "SANGAM — an Indian dance production (extra show)",
+    description: "A village without water, and a child who belongs to no one. An ABC a bollywood company production at Shoonya Dance Centre, Ghent.",
+    image: `${SITE}/assets/img/events/sangam-2026.jpg`,
+    startDate: "2027-03-13T19:30:00+01:00",
+    endDate: "2027-03-13T21:00:00+01:00",
+    duration: "PT1H30M",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    performer: { "@type": "PerformingGroup", name: "ABC a bollywood company" },
+    organizer: { "@type": "Organization", name: "ABC a bollywood company", url: `${SITE}/` },
+    location: {
+      "@type": "Place", name: "Shoonya Theatre, Shoonya Dance Centre",
+      address: { "@type": "PostalAddress", streetAddress: "Stapelplein 41", postalCode: "9000", addressLocality: "Ghent", addressCountry: "BE" },
+    },
+    offers: { "@type": "Offer", price: "20", priceCurrency: "EUR", url: "https://performances.shoonyadance.com/sangam/", availability: "https://schema.org/InStock", validFrom: "2026-12-11T10:00:00+01:00" },
+    typicalAgeRange: "8-",
+  },
+  {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
@@ -83,8 +102,8 @@ const CREDITS = [
 const def = {
   depth: 1,
   nav: null,
-  title: "SANGAM — an Indian dance production, 7 & 8 November 2026 | ABC",
-  desc: "A village without water, and a child who belongs to no one. Seventy minutes of dance plus a 20-minute interval, 7 and 8 November 2026 at Shoonya Theatre, Ghent. Tickets €20.",
+  title: "SANGAM — an Indian dance production, extra show 13 March 2027 | ABC",
+  desc: "A village without water, and a child who belongs to no one. Seventy minutes of dance plus a 20-minute interval. Extra show Saturday 13 March 2027, 19:30, at Shoonya Theatre, Ghent. Tickets €20.",
   canonical: `${SITE}/sangam/`,
   themeColor: "#10121A",
   ogImage: `${SITE}/assets/img/sangam/og.jpg`,
@@ -112,9 +131,9 @@ const body = `
         <p class="inner-kicker fx">ABC a bollywood company · at Shoonya Dance Centre</p>
         <h1 id="page-title"><span class="mask-line"><span>SANGAM</span></span><span class="mask-line"><span lang="hi" class="sangam-deva">संगम</span></span></h1>
         <p class="sangam-tagline fx">A village without water,<br><em class="solo">and a child who belongs to no one.</em></p>
-        <p class="sangam-when fx">Premiere · Sat 7 Nov 2026 · 19:30<i>/</i>Matinee · Sun 8 Nov 2026 · 15:00<i>/</i>€20</p>
+        <p class="sangam-when fx">Extra show · Sat 13 Mar 2027 · 19:30<i>/</i>€20</p>
         <div class="button-row fx">
-          <span class="button button-yellow" aria-disabled="true">Sold out</span>
+          <a class="button button-yellow" href="https://performances.shoonyadance.com/sangam/">Tickets <span>→</span></a>
           <a class="button button-outline" href="#story">Read the story <span>↓</span></a>
         </div>
       </div>
@@ -178,12 +197,14 @@ const body = `
       <p class="label fx">Before you come</p>
       <h2 class="fx" style="margin-bottom:1.4rem">Everything<br><em class="solo">you need to know.</em></h2>
       <div class="sangam-facts fx">
-        ${fact("Saturday 7 November 2026", "19:30 · premiere")}
-        ${fact("Sunday 8 November 2026", "15:00 · matinee")}
+        ${fact("Saturday 13 March 2027", "19:30 · extra show")}
+        ${fact("Ticket sales", "Open Friday 11 December 2026 at 10:00")}
+        ${fact("Saturday 7 November 2026", "19:30 · premiere · sold out")}
+        ${fact("Sunday 8 November 2026", "15:00 · matinee · sold out")}
         ${fact("Shoonya Theatre", "Shoonya Dance Centre, Stapelplein 41, 9000 Ghent")}
         ${fact("Running time", "70 minutes plus a 20-minute interval")}
         ${fact("Tickets", "€20")}
-        ${fact("Ages", "8 and up")}
+        ${fact("Ages", "No children under 8")}
         ${fact("Getting there", "10-minute walk from Gent-Dampoort station · paid street parking nearby")}
         ${fact("The bar", "Opens 30 minutes before each performance — come early, have a drink, find your seat")}
       </div>
@@ -217,11 +238,11 @@ const body = `
 
     <section class="closing t-night" data-scene data-cue="book">
       <div>
-        <p class="label fx" style="color:var(--yellow)">7 &amp; 8 November 2026 · Ghent</p>
+        <p class="label fx" style="color:var(--yellow)">Saturday 13 March 2027 · Ghent</p>
         <h2 class="fx">Two worlds,<br><em class="solo">one evening.</em></h2>
         <p class="fx">Seventy minutes of Indian folk, Bollywood and semi-classical dance, plus a 20-minute interval, at Shoonya Theatre. Tickets €20. Bring someone who has never seen Indian dance.</p>
       </div>
-      <p class="fx"><span class="button button-yellow" aria-disabled="true">Sold out</span></p>
+      <p class="fx"><a class="button button-yellow" href="https://performances.shoonyadance.com/sangam/">Tickets <span>→</span></a></p>
     </section>`;
 
 export const outputs = () => [{ path: "sangam/index.html", html: page(def, body) }];

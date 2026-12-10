@@ -133,20 +133,20 @@ check("past never labelled upcoming", !/data-status="past"[^>]*data-status="upco
 const homeDated = readFileSync(join(ROOT, "index.html"), "utf8");
 // Redesign: the dated block on the homepage is the next-strip (was the poster-card agenda).
 const homeAgenda = homeDated.slice(homeDated.indexOf('class="next-strip'), homeDated.indexOf('aria-labelledby="recent"'));
-const expectedSpotlight = sets.upcoming.find(event => event.id === "sangam-2026")
+const expectedSpotlight = sets.upcoming.find(event => event.id.startsWith("sangam-"))
   || sets.upcoming.find(event => event.kind === "performance")
   || sets.upcoming[0];
 // SANGAM's card links to its own page; other cards link to their agenda entry.
 const firstHomeLink = homeAgenda.match(/href="(?:whats-on\/#([a-z0-9-]+)|(sangam)\/)"/);
-const firstHomeEvent = firstHomeLink?.[1] || (firstHomeLink?.[2] && "sangam-2026");
+const firstHomeEvent = firstHomeLink?.[1] || (firstHomeLink?.[2] && expectedSpotlight?.id);
 check("homepage promotes a current ABC date", firstHomeEvent === expectedSpotlight?.id ||
   (!sets.upcoming.some(event => event.kind === "performance") &&
     !!sets.upcoming.find(event => event.id === "gent-india-dans-festival-2027") &&
     homeAgenda.includes('href="https://gidf.abcdans.com/"')), firstHomeEvent);
-if (sets.upcoming.some(event => event.id === "sangam-2026")) {
+if (sets.upcoming.some(event => event.id.startsWith("sangam-"))) {
   // Redesign: no hero "Discover SANGAM" button or agenda spotlight; the strip links to /sangam/ and /whats-on/ lists the entry.
   check("homepage next-strip links directly to SANGAM", homeAgenda.includes('href="sangam/"'));
-  check("What's On lists SANGAM", whatsOn.includes('id="sangam-2026"'));
+  check("What's On lists SANGAM", whatsOn.includes('id="sangam-2027-03"'));
 }
 
 // Redesign: the "Next on stage" list left /book/; the homepage strip carries it.

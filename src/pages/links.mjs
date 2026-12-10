@@ -25,15 +25,15 @@ function range(e) {
 
 // The pinned card is ABC's next ticketed production. SANGAM is the only one
 // with a known ticket link and curtain time; anything else pins nothing.
-const sangam = performances.find(e => e.id === "sangam-2026");
+const sangam = performances.find(e => e.id.startsWith("sangam-"));
 const pinned = sangam ? `
     <section class="lb-pin" data-until="${sangam.end}">
       <a class="lb-pin-card" href="../sangam/">
         <img src="../assets/img/sangam/hero-mobile.jpg" alt="SANGAM artwork: a Madhubani river between a dry village and a green forest" width="1600" height="1200">
-        <span class="lb-pin-top"><i>Pinned</i><b>Sold out</b></span>
+        <span class="lb-pin-top"><i>Pinned</i><b>Tickets</b></span>
         <span class="lb-pin-copy">
           <strong>SANGAM</strong>
-          <span class="lb-count" data-countdown="2026-11-07T19:30:00+01:00">Sat 7 Nov · 19:30 · Sun 8 Nov · 15:00</span>
+          <span class="lb-count" data-countdown="2027-03-13T19:30:00+01:00">Sat 13 Mar · 19:30</span>
           <small>ABC stage production · Shoonya Theatre, Ghent</small>
         </span>
         <span class="lb-go" aria-hidden="true">→</span>
@@ -58,11 +58,11 @@ function row({ tag, meta, title, sub, href, img, until, external }) {
 const dated = [
   // the pinned card already carries SANGAM; do not list it twice
   ...performances.filter(e => !(sangam && e.id === sangam.id)).map(e => row({
-    tag: e.id === "sangam-2026" ? "Tickets" : "See ABC live",
+    tag: e.id.startsWith("sangam-") ? "Tickets" : "See ABC live",
     meta: `${range(e)} · ${e.city}`,
     title: e.title.split(/\s+[·—]\s+/)[0],
     sub: e.blurb || "",
-    href: e.id === "sangam-2026" ? "../sangam/" : `../whats-on/#${e.id}`,
+    href: e.id.startsWith("sangam-") ? "../sangam/" : `../whats-on/#${e.id}`,
     img: e.image ? { src: `../${e.image.src}`, w: e.image.w, h: e.image.h } : undefined,
     until: e.end,
   })),
