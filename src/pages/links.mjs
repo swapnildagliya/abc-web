@@ -29,7 +29,7 @@ const sangam = performances.find(e => e.id.startsWith("sangam-"));
 const pinned = sangam ? `
     <section class="lb-pin" data-until="${sangam.end}">
       <a class="lb-pin-card" href="../sangam/">
-        <img src="../assets/img/sangam/hero-mobile.jpg" alt="SANGAM artwork: a Madhubani river between a dry village and a green forest" width="1600" height="1200">
+        <img src="../assets/img/sangam/premiere-037.jpg" alt="SANGAM: dancers join hands in a circle. Photo: Stijn Dejonckheere" width="1200" height="800">
         <span class="lb-pin-top"><i>Pinned</i><b>Tickets</b></span>
         <span class="lb-pin-copy">
           <strong>SANGAM</strong>
@@ -91,7 +91,7 @@ const def = {
   desc: "Tickets, next dates and bookings for ABC a bollywood company, the Ghent-based Indian dance company.",
   canonical: `${SITE}/links/`,
   themeColor: "#10121A",
-  ogImage: `${SITE}/assets/img/events/sangam-2026.jpg`,
+  ogImage: `${SITE}/assets/img/sangam/og-037.jpg`,
 };
 
 const css = `
@@ -152,7 +152,7 @@ const script = `
       const s = Math.floor((t - Date.now()) / 1000);
       if (s <= 0) return;
       const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-      c.textContent = "Starts in " + d + "d " + h + "h " + m + "m · 7 & 8 Nov";
+      c.textContent = "Starts in " + d + "d " + h + "h " + m + "m · Sat 13 Mar";
     };
     tick(); setInterval(tick, 30000);
   }

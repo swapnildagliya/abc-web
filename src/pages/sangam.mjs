@@ -14,7 +14,7 @@ const EVENT_SCHEMA = JSON.stringify([
     "@context": "https://schema.org", "@type": "TheaterEvent",
     name: "SANGAM — an Indian dance production",
     description: "A village without water, and a child who belongs to no one. An ABC a bollywood company production at Shoonya Dance Centre, Ghent.",
-    image: `${SITE}/assets/img/events/sangam-2026.jpg`,
+    image: `${SITE}/assets/img/sangam/premiere-037.jpg`,
     startDate: "2026-11-07T19:30:00+01:00",
     endDate: "2026-11-07T21:00:00+01:00",
     duration: "PT1H30M",
@@ -33,7 +33,7 @@ const EVENT_SCHEMA = JSON.stringify([
     "@context": "https://schema.org", "@type": "TheaterEvent",
     name: "SANGAM — an Indian dance production",
     description: "A village without water, and a child who belongs to no one. An ABC a bollywood company production at Shoonya Dance Centre, Ghent.",
-    image: `${SITE}/assets/img/events/sangam-2026.jpg`,
+    image: `${SITE}/assets/img/sangam/premiere-037.jpg`,
     startDate: "2026-11-08T15:00:00+01:00",
     endDate: "2026-11-08T16:30:00+01:00",
     duration: "PT1H30M",
@@ -52,7 +52,7 @@ const EVENT_SCHEMA = JSON.stringify([
     "@context": "https://schema.org", "@type": "TheaterEvent",
     name: "SANGAM — an Indian dance production (extra show)",
     description: "A village without water, and a child who belongs to no one. An ABC a bollywood company production at Shoonya Dance Centre, Ghent.",
-    image: `${SITE}/assets/img/events/sangam-2026.jpg`,
+    image: `${SITE}/assets/img/sangam/premiere-037.jpg`,
     startDate: "2027-03-13T19:30:00+01:00",
     endDate: "2027-03-13T21:00:00+01:00",
     duration: "PT1H30M",
@@ -106,7 +106,7 @@ const def = {
   desc: "A village without water, and a child who belongs to no one. Seventy minutes of dance plus a 20-minute interval. Extra show Saturday 13 March 2027, 19:30, at Shoonya Theatre, Ghent. Tickets €20.",
   canonical: `${SITE}/sangam/`,
   themeColor: "#10121A",
-  ogImage: `${SITE}/assets/img/sangam/og.jpg`,
+  ogImage: `${SITE}/assets/img/sangam/og-037.jpg`,
   bodyClass: "page-sangam",
   schemas: [EVENT_SCHEMA],
 };
@@ -123,10 +123,9 @@ const fact = (term, value) => `<div><b>${term}</b><span>${value}</span></div>`;
 
 const body = `
     <section class="sangam-hero" id="top" aria-labelledby="page-title" data-scene data-cue="the river">
-      <picture class="sangam-art">
-        <source media="(max-width: 720px)" srcset="../assets/img/sangam/hero-mobile.jpg" width="1600" height="1200">
-        <img src="../assets/img/sangam/hero-desktop.jpg" alt="A Madhubani painting: a river runs between a parched village where women sit with an empty grain basket, and a green forest where a long-haired boy stands among flowering branches. A sun burns over the dry side, a crescent moon over the green. The river’s current forms the face and flowing hair of a goddess." width="1600" height="1867" fetchpriority="high" decoding="async">
-      </picture>
+      <div class="sangam-art" aria-hidden="true">
+        <img src="../assets/img/sangam/hero-poster-157.jpg" width="1600" height="900" alt="" fetchpriority="high">
+      </div>
       <div class="sangam-hero-copy">
         <p class="inner-kicker fx">ABC a bollywood company · at Shoonya Dance Centre</p>
         <h1 id="page-title"><span class="mask-line"><span>SANGAM</span></span><span class="mask-line"><span lang="hi" class="sangam-deva">संगम</span></span></h1>
@@ -212,6 +211,20 @@ const body = `
       <p class="fx" style="margin-top:1.2rem; max-width:40em">Both November 2026 premiere performances sold out.</p>
     </section>
 
+    <section class="scene-pad t-night sangam-photos" id="premiere" aria-label="Photos from the premiere">
+      <div class="sangam-photo-grid fx">
+        <figure class="frame"><img src="../assets/img/sangam/premiere-001.jpg" alt="A lone figure in a red-gold costume stands in a pool of light on a dark stage" loading="lazy" decoding="async" width="1200" height="800"></figure>
+        <figure class="frame"><img src="../assets/img/sangam/premiere-037.jpg" alt="Dancers in orange and red join hands in a circle on the dark stage" loading="lazy" decoding="async" width="1200" height="800"></figure>
+        <figure class="frame"><img src="../assets/img/sangam/premiere-040.jpg" alt="Dancers in orange throw brass pots high into the air" loading="lazy" decoding="async" width="1200" height="800"></figure>
+        <figure class="frame"><img src="../assets/img/sangam/premiere-089.jpg" alt="Dancers in bright costumes circle on a blue-lit stage, Swapnil in teal among them" loading="lazy" decoding="async" width="1200" height="800"></figure>
+        <figure class="frame"><img src="../assets/img/sangam/premiere-134.jpg" alt="A line of dancers in turquoise and red skirts, arms wide, under green light" loading="lazy" decoding="async" width="1200" height="800"></figure>
+        <figure class="frame"><img src="../assets/img/sangam/premiere-157.jpg" alt="Swapnil spins with a long veil, the fabric streaking through the dark" loading="lazy" decoding="async" width="1200" height="800"></figure>
+        <figure class="frame"><img src="../assets/img/sangam/premiere-259.jpg" alt="Dancers in white and a sequinned jacket raise their arms in a ring of shapes" loading="lazy" decoding="async" width="1200" height="800"></figure>
+        <figure class="frame"><img src="../assets/img/sangam/premiere-269.jpg" alt="The white-costume ensemble reaches low across the stage in a wave" loading="lazy" decoding="async" width="1200" height="800"></figure>
+      </div>
+      <p class="sangam-credit fx">From the November 2026 premiere · Photos © Stijn Dejonckheere</p>
+    </section>
+
     <section class="scene-pad t-bone" id="company" data-scene data-cue="the company">
       <figure class="frame fx" style="aspect-ratio: 3/2; max-width: 760px; margin-bottom:1.8rem">
         <img src="../assets/img/sangam/sangam-company.jpg" alt="The ABC ensemble in white costumes moving together under blue stage light" loading="lazy" decoding="async" width="960" height="640">
@@ -243,7 +256,8 @@ const body = `
         <p class="fx">Seventy minutes of Indian folk, Bollywood and semi-classical dance, plus a 20-minute interval, at Shoonya Theatre. Tickets €20. Bring someone who has never seen Indian dance.</p>
       </div>
       <p class="fx"><a class="button button-yellow" href="https://performances.shoonyadance.com/sangam/">Tickets <span>→</span></a></p>
-    </section>`;
+    </section>
+    <script>(function(){var v=document.querySelector(".sangam-art video");if(v&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();v.preload="none";}})();</script>`;
 
 export const outputs = () => [{ path: "sangam/index.html", html: page(def, body) }];
 export default { def, body: () => page(def, body) };

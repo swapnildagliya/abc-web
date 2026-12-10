@@ -919,13 +919,21 @@
    swallowed an auto-z-index child, so all three layers are numbered rather
    than left to source order. */
 .sangam-art { position: absolute; inset: 0; z-index: 1; }
-.sangam-art img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 30%; }
+.sangam-art img, .sangam-art video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 76% 30%; }
+.sangam-art video { z-index: 1; }
+/* Phone: the hero art keeps to the top of the section so the type sits below the dancer, not over the face. */
+@media (max-width: 720px) { .sangam-art { top: 76px; bottom: auto; height: 57%; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); } }
+.sangam-photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.5rem, 1.2vw, 1rem); }
+.sangam-photo-grid .frame { margin: 0; }
+.sangam-photo-grid .frame img { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; display: block; }
+.sangam-credit { margin: 1rem 0 0; font-size: .9rem; opacity: .7; }
+@media (max-width: 720px) { .sangam-photo-grid { grid-template-columns: 1fr 1fr; } }
 /* The copy sits on a gradient, not a flat scrim: the painting's dry left side
    is pale and its night sky is dark, so a single overlay opacity cannot serve
    both. The gradient only thickens where the text actually lands. */
 .sangam-hero::after {
   content: ""; position: absolute; inset: 0; z-index: 2;
-  background: linear-gradient(to top, var(--night) 6%, color-mix(in srgb, var(--night) 82%, transparent) 34%, transparent 68%);
+  background: linear-gradient(to top, var(--night) 4%, color-mix(in srgb, var(--night) 70%, transparent) 26%, transparent 55%);
 }
 .sangam-hero-copy {
   position: relative; z-index: 3; grid-row: 2;

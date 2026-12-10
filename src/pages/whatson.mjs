@@ -79,9 +79,9 @@ const body = `<section class="abc-close t-night" id="top"><div><h1>What’s on</
       </div>
       <figure class="fx" style="margin:0 0 1.4rem">
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:clamp(.65rem,1.3vw,1.1rem)">
-          <div class="frame" style="aspect-ratio:3/2"><img src="../assets/img/sangam/sangam-ensemble.jpg" alt="ABC dancers in red and turquoise costumes dancing in formation" loading="lazy" decoding="async" width="960" height="640"></div>
-          <div class="frame" style="aspect-ratio:3/2"><img src="../assets/img/sangam/sangam-river.jpg" alt="A dancer lifting billowing blue fabric in the river scene" loading="lazy" decoding="async" width="960" height="640"></div>
-          <div class="frame" style="aspect-ratio:3/2"><img src="../assets/img/sangam/sangam-company.jpg" alt="The ABC ensemble in white costumes moving together under blue stage light" loading="lazy" decoding="async" width="960" height="640"></div>
+          <div class="frame" style="aspect-ratio:3/2"><img src="../assets/img/sangam/premiere-089.jpg" alt="Dancers in bright costumes circle on a blue-lit stage, Swapnil in teal among them" loading="lazy" decoding="async" width="1200" height="800"></div>
+          <div class="frame" style="aspect-ratio:3/2"><img src="../assets/img/sangam/premiere-259.jpg" alt="Dancers in white and a sequinned jacket raise their arms in a ring of shapes" loading="lazy" decoding="async" width="1200" height="800"></div>
+          <div class="frame" style="aspect-ratio:3/2"><img src="../assets/img/sangam/premiere-269.jpg" alt="The white-costume ensemble reaches low across the stage in a wave" loading="lazy" decoding="async" width="1200" height="800"></div>
         </div>
         <figcaption style="margin-top:.65rem; opacity:.75">Sangam · November 2026 · Photos: Stijn Dejonckheere</figcaption>
       </figure>
