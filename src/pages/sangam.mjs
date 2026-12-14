@@ -197,7 +197,7 @@ const body = `
       <h2 class="fx" style="margin-bottom:1.4rem">Everything<br><em class="solo">you need to know.</em></h2>
       <div class="sangam-facts fx">
         ${fact("Saturday 13 March 2027", "19:30 · extra show")}
-        ${fact("Ticket sales", "Open Friday 11 December 2026 at 10:00")}
+        ${fact("Ticket sales", "On sale now")}
         ${fact("Saturday 7 November 2026", "19:30 · premiere · sold out")}
         ${fact("Sunday 8 November 2026", "15:00 · matinee · sold out")}
         ${fact("Shoonya Theatre", "Shoonya Dance Centre, Stapelplein 41, 9000 Ghent")}
