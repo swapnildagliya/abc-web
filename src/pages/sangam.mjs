@@ -23,7 +23,7 @@ const EVENT_SCHEMA = JSON.stringify([
     performer: { "@type": "PerformingGroup", name: "ABC a bollywood company" },
     organizer: { "@type": "Organization", name: "ABC a bollywood company", url: `${SITE}/` },
     location: {
-      "@type": "Place", name: "Shoonya Theatre, Shoonya Dance Centre",
+      "@type": "Place", name: "Shoonya Dance Centre · Shoonya Theatre · Ghent",
       address: { "@type": "PostalAddress", streetAddress: "Stapelplein 41", postalCode: "9000", addressLocality: "Ghent", addressCountry: "BE" },
     },
     offers: { "@type": "Offer", price: "20", priceCurrency: "EUR", url: TICKETS, availability: "https://schema.org/SoldOut", validFrom: "2026-08-17" },
@@ -42,7 +42,7 @@ const EVENT_SCHEMA = JSON.stringify([
     performer: { "@type": "PerformingGroup", name: "ABC a bollywood company" },
     organizer: { "@type": "Organization", name: "ABC a bollywood company", url: `${SITE}/` },
     location: {
-      "@type": "Place", name: "Shoonya Theatre, Shoonya Dance Centre",
+      "@type": "Place", name: "Shoonya Dance Centre · Shoonya Theatre · Ghent",
       address: { "@type": "PostalAddress", streetAddress: "Stapelplein 41", postalCode: "9000", addressLocality: "Ghent", addressCountry: "BE" },
     },
     offers: { "@type": "Offer", price: "20", priceCurrency: "EUR", url: TICKETS, availability: "https://schema.org/SoldOut", validFrom: "2026-08-17" },
@@ -61,7 +61,7 @@ const EVENT_SCHEMA = JSON.stringify([
     performer: { "@type": "PerformingGroup", name: "ABC a bollywood company" },
     organizer: { "@type": "Organization", name: "ABC a bollywood company", url: `${SITE}/` },
     location: {
-      "@type": "Place", name: "Shoonya Theatre, Shoonya Dance Centre",
+      "@type": "Place", name: "Shoonya Dance Centre · Shoonya Theatre · Ghent",
       address: { "@type": "PostalAddress", streetAddress: "Stapelplein 41", postalCode: "9000", addressLocality: "Ghent", addressCountry: "BE" },
     },
     offers: { "@type": "Offer", price: "20", priceCurrency: "EUR", url: "https://performances.shoonyadance.com/sangam/", availability: "https://schema.org/InStock", validFrom: "2026-12-11T10:00:00+01:00" },
@@ -113,7 +113,7 @@ const def = {
 
 const character = ([name, role, line, played], i) => `
         <li class="sangam-character fx">
-          <small>0${i + 1}</small>
+          <small style="color:#665E59;opacity:1">0${i + 1}</small>
           <h3>${name}<em>${role}</em></h3>
           <p>${line}</p>
           <span>Played by ${played}</span>
@@ -198,17 +198,21 @@ const body = `
       <div class="sangam-facts fx">
         ${fact("Saturday 13 March 2027", "19:30 · extra show")}
         ${fact("Ticket sales", "On sale now")}
-        ${fact("Saturday 7 November 2026", "19:30 · premiere · sold out")}
-        ${fact("Sunday 8 November 2026", "15:00 · matinee · sold out")}
-        ${fact("Shoonya Theatre", "Shoonya Dance Centre, Stapelplein 41, 9000 Ghent")}
+        ${fact("Shoonya Dance Centre · Shoonya Theatre · Ghent", "Stapelplein 41, 9000 Gent")}
         ${fact("Running time", "70 minutes plus a 20-minute interval")}
         ${fact("Tickets", "€20")}
         ${fact("Ages", "No children under 8")}
         ${fact("Getting there", "10-minute walk from Gent-Dampoort station · paid street parking nearby")}
         ${fact("The bar", "Opens 30 minutes before each performance — come early, have a drink, find your seat")}
       </div>
-      <p class="script-note fx" style="margin-top:1.2rem">both performances start sharp.</p>
-      <p class="fx" style="margin-top:1.2rem; max-width:40em">Both November 2026 premiere performances sold out.</p>
+      <p class="fx" style="margin-top:1.2rem"><a class="button button-yellow" href="https://performances.shoonyadance.com/sangam/">Tickets for 13 March <span>→</span></a></p>
+      <details style="margin-top:1.5rem">
+        <summary style="cursor:pointer;padding:.8rem 0">Premiere archive · November 2026 · Both shows sold out</summary>
+        <div class="sangam-facts">
+        ${fact("Saturday 7 November 2026", "19:30 · premiere · sold out")}
+        ${fact("Sunday 8 November 2026", "15:00 · matinee · sold out")}
+        </div>
+      </details>
     </section>
 
     <section class="scene-pad t-night sangam-photos" id="premiere" aria-label="Photos from the premiere">
