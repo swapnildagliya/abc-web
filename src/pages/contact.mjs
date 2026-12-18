@@ -63,6 +63,14 @@ const body = `
         submit: "Send the booking enquiry",
         fields: BOOKING_FIELDS,
       })}
+      <script>
+        (() => {
+          const formats = new Map([['solo','Solo'],['duo','Duo'],['small','Group of 3–5'],['large','Group of 6+'],['recommend','Recommend within my budget']]);
+          const choice = formats.get(new URLSearchParams(location.search).get('format'));
+          const dancers = document.querySelector('#book select[name="Preferred number of dancers"]');
+          if (choice && dancers && !dancers.value) dancers.value = choice;
+        })();
+      </script>
       <p class="fx prose" style="margin-top:1.4rem">Just want to hear about new shows? <a href="https://www.shoonyadance.com/abc-news" target="_blank" rel="noopener">Get ABC news</a> — a few emails a year.</p>
     </section>
 

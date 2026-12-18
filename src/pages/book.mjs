@@ -38,6 +38,10 @@ const body = `
           ${CTA}
           <a class="button button-glass" href="#watch">Watch ABC <span>↓</span></a>
         </div>
+        <p class="fx" style="max-width:42em;margin-top:1rem">Have your set count, duration and total budget ready. Your date can be undecided. Choose a line-up to start your enquiry or ask us to recommend one.</p>
+        <div class="fx" style="display:flex;flex-wrap:wrap;gap:0 1.25rem">
+          ${[['solo','Solo'],['duo','Duo'],['small','3–5 dancers'],['large','6+ dancers'],['recommend','Recommend a line-up']].map(([key,label]) => `<a style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline" href="../contact/?format=${key}#book">${label}</a>`).join('')}
+        </div>
       </div>
       <div class="inner-hero-visual">
         <figure class="frame sweep fx-scale">
