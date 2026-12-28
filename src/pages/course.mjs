@@ -12,6 +12,17 @@ const COURSE_SCHEMA = JSON.stringify({
   hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "Ten self-paced video lessons" },
 });
 
+/* ---------- invitation block: wording approved by Swapnil 28 Dec 2026 ---------- */
+const inviteBlock = `
+    <section class="closing t-blue" id="invite" data-scene data-cue="in person">
+      <div>
+        <h2 class="fx">Want to dance with me<br><em class="solo">in person?</em></h2>
+        <p class="fx">I’m Swapnil Dagliya, an Indian dancer, choreographer and teacher based in Ghent, Belgium.</p>
+        <p class="fx">I travel internationally to teach Bollywood, Bhangra and Indian folk dance workshops at festivals, dance schools and cultural events. From complete beginners to experienced dancers, I love bringing people together through Indian dance.</p>
+      </div>
+      <p class="fx"><a class="button button-yellow" href="https://swapnil.dance/workshops/">Invite me to teach <span>→</span></a></p>
+    </section>`;
+
 /* ---------- hub ---------- */
 const hubDef = {
   depth: 1,
@@ -101,6 +112,8 @@ const hubBody = `
       </div>
     </section>
 
+${inviteBlock}
+
     <section class="closing t-night" data-scene data-cue="keep going">
       <div>
         <p class="label fx" style="color:var(--yellow)">After the ten steps</p>
@@ -168,7 +181,8 @@ function lessonPage(lesson) {
       <h2 class="fx">${lesson.copyHead}</h2>
       <div class="fx prose">${lesson.copyBody}</div>
     </section>
-    <nav class="lesson-nav" aria-label="Course lessons" data-scene>
+${inviteBlock}
+    <nav class="lesson-nav" aria-label="Course lessons" data-scene style="margin-top:clamp(1.6rem,4vw,3rem)">
       <a class="fx" href="${lesson.prev}"><small>← Previous</small><strong>${lesson.prevLabel}</strong></a>
       <a class="fx" href="../"><small>Course</small><strong>All 10 lessons</strong></a>
       ${nextLink.replace("<a ", '<a class="fx" ')}
